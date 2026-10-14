@@ -1,0 +1,26 @@
+---
+import type { Lang } from '#/i18n/config';
+import { ui } from '#/i18n/ui';
+import type { SkillGroup } from '#/data/types';
+import SectionTitle from '#/components/SectionTitle.astro';
+import SplitSection from '#/components/SplitSection.astro';
+import StackExplorer from '#/components/react/StackExplorer';
+
+interface Props {
+  lang: Lang;
+  groups: SkillGroup[];
+}
+
+const { lang, groups } = Astro.props;
+const t = ui[lang];
+---
+
+<section id="stack" class="border-t border-line bg-surface" aria-labelledby="stack-title">
+  <SplitSection>
+    <Fragment slot="aside">
+      <SectionTitle id="stack-title" titleA={t.stack.titleA} titleB={t.stack.titleB} />
+      <p class="leading-[1.55] text-muted">{t.stack.intro}</p>
+    </Fragment>
+    <StackExplorer groups={groups} lang={lang} />
+  </SplitSection>
+</section>

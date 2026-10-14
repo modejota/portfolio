@@ -1,0 +1,18 @@
+---
+import SectionTitle from '#/components/SectionTitle.astro';
+
+interface Props {
+  id: string;
+  titleA: string;
+  titleB?: string;
+  intro?: string;
+  class?: string;
+}
+
+const { intro, class: className, ...title } = Astro.props;
+---
+
+<div class:list={['flex flex-wrap items-end justify-between gap-4', className]}>
+  <SectionTitle {...title} />
+  {intro && <p class="max-w-105 leading-[1.55] text-muted">{intro}</p>}
+</div>

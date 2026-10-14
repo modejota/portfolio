@@ -1,0 +1,16 @@
+---
+interface Props {
+  id: string;
+  titleA: string;
+  titleB?: string;
+  accent?: boolean;
+}
+
+const { id, titleA, titleB, accent = true } = Astro.props;
+---
+
+<div class="flex flex-col gap-3.5">
+  <h2 class="text-h2 leading-none font-bold tracking-[-0.035em]" id={id}>
+    {titleA}{titleB && ' '}{titleB && <span class:list={['font-serif font-normal italic', { 'text-accent': accent }]}>{titleB}</span>}
+  </h2>
+</div>

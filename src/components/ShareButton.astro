@@ -1,0 +1,86 @@
+---
+import { FaLinkedinIn } from 'react-icons/fa6';
+import { LuCheck, LuLink, LuMail, LuShare2 } from 'react-icons/lu';
+import { SiWhatsapp, SiX } from 'react-icons/si';
+import { homePath, type Lang } from '#/i18n/config';
+import { ui } from '#/i18n/ui';
+
+interface Props {
+  lang: Lang;
+  title: string;
+}
+
+const { lang, title } = Astro.props;
+const t = ui[lang].share;
+const url = new URL(homePath(lang), Astro.site ?? Astro.url).href;
+const u = encodeURIComponent(url);
+const text = encodeURIComponent(t.text);
+
+const targets = [
+  { label: 'LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${u}`, Icon: FaLinkedinIn, color: 'bg-linkedin' },
+  { label: 'X', href: `https://x.com/intent/post?url=${u}&text=${text}`, Icon: SiX, color: 'bg-fg' },
+  { label: 'WhatsApp', href: `https://wa.me/?text=${text}%20${u}`, Icon: SiWhatsapp, color: 'bg-[#25D366]' },
+  { label: 'Email', href: `mailto:?subject=${encodeURIComponent(title)}&body=${text}%0A${u}`, Icon: LuMail, color: 'bg-fg' },
+];
+const item = 'flex w-full items-center gap-3 rounded-xl px-2.5 py-2 text-left text-[14px] font-semibold hover:bg-surface-2 hover:text-accent';
+const icon = 'inline-flex size-7 flex-none items-center justify-center rounded-lg text-white [&_svg]:size-3.75';
+---
+
+<details class="share group relative" data-url={url} data-title={title} data-text={t.text}>
+  <summary
+    class="inline-flex min-h-10.5 cursor-pointer list-none items-center gap-2 rounded-full border border-line bg-surface px-3.5 font-mono text-[12px] tracking-[0.08em] uppercase hover:text-accent group-open:border-accent group-open:text-accent [&::-webkit-details-marker]:hidden [&_svg]:size-3.75"
+    aria-label={t.label}
+  >
+    <LuShare2 aria-hidden="true" />
+    <span class="max-[560px]:hidden">{t.label}</span>
+  </summary>
+  <div class="absolute top-full right-0 z-30 mt-2 flex w-60 flex-col gap-0.5 rounded-2xl border border-line bg-surface p-1.5 shadow-[0_18px_40px_rgba(0,0,0,0.12)]">
+    <button type="button" class:list={[item, 'share-copy']}>
+      <span class:list={[icon, 'bg-accent']} aria-hidden="true"><LuLink className="share-copy-icon" /><LuCheck className="share-done-icon hidden" /></span>
+      <span class="share-copy-label">{t.copy}</span>
+      <span class="share-done-label hidden" role="status">{t.copied}</span>
+    </button>
+    {targets.map(({ label, href, Icon, color }) => (
+      <a class={item} href={href} target={href.startsWith('mailto:') ? undefined : '_blank'} rel="noopener">
+        <span class:list={[icon, color]} aria-hidden="true"><Icon /></span>
+        {label}
+      </a>
+    ))}
+  </div>
+</details>
+
+<script>
+  for (const details of document.querySelectorAll<HTMLDetailsElement>('details.share')) {
+    const { url = location.href, title = document.title, text } = details.dataset;
+    const summary = details.querySelector('summary')!;
+
+    // Touch devices get the native share sheet; desktops keep the menu (Windows' share dialog is clunkier)
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+      summary.addEventListener('click', (event) => {
+        event.preventDefault();
+        navigator.share({ title, text, url }).catch(() => {});
+      });
+    }
+
+    const copy = details.querySelector<HTMLButtonElement>('.share-copy')!;
+    copy.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(url);
+      const toggle = (done: boolean) => {
+        for (const el of copy.querySelectorAll('.share-copy-icon, .share-copy-label')) el.classList.toggle('hidden', done);
+        for (const el of copy.querySelectorAll('.share-done-icon, .share-done-label')) el.classList.toggle('hidden', !done);
+      };
+      toggle(true);
+      setTimeout(() => toggle(false), 2000);
+    });
+
+    document.addEventListener('click', (event) => {
+      if (details.open && !details.contains(event.target as Node)) details.open = false;
+    });
+    details.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && details.open) {
+        details.open = false;
+        summary.focus();
+      }
+    });
+  }
+</script>

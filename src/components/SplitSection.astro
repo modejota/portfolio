@@ -1,0 +1,16 @@
+---
+interface Props {
+  mainClass?: string;
+}
+
+const { mainClass } = Astro.props;
+---
+
+<div class="mx-auto flex max-w-wrap flex-wrap gap-x-16 gap-y-8 px-gutter py-section">
+  <div class="flex max-w-[320px] flex-[1_1_240px] flex-col gap-3.5">
+    <slot name="aside" />
+  </div>
+  <div class:list={['min-w-0 flex-[999_1_560px]', mainClass]}>
+    <slot />
+  </div>
+</div>

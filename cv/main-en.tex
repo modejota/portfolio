@@ -1,0 +1,130 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+% Scalable Type 1 fonts (Latin Modern, or Times as a fallback) instead of bitmap fonts
+\IfFileExists{lmodern.sty}{\usepackage{lmodern}}{\usepackage{mathptmx}}
+\usepackage[english]{babel}
+\usepackage{enumitem}
+\usepackage[left=1.06cm,top=0.8cm,right=1.06cm,bottom=0.6cm]{geometry}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,urlcolor=black,pdftitle={José Alberto Gómez García - Full-Stack Developer CV},pdfauthor={José Alberto Gómez García}}
+% Map glyphs to Unicode so ATS text extraction keeps accents and ligatures intact
+\input{glyphtounicode}
+\pdfgentounicode=1
+% Emit real space characters so parsers don't glue words together (e.g. "Spain" + "September")
+\pdfinterwordspaceon
+\setlength{\parindent}{0pt}
+% No hyphenation: split words (e.g. "integra-tion") can break ATS keyword matching
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\emergencystretch=3em
+\setlist[itemize]{noitemsep,topsep=1pt,leftmargin=15pt}
+% \addvspace instead of \vspace: same gap above every heading, whether it follows a list or a paragraph
+\newcommand{\cvsection}[1]{\par\addvspace{5pt}{\large\textbf{#1}}\\[-6pt]\rule{\linewidth}{0.4pt}\vspace{1pt}}
+% Projects indented under their role so parsers don't read them as separate jobs
+\newenvironment{cvprojects}{\begin{list}{}{\leftmargin=12pt\topsep=1pt\itemsep=0pt\parsep=0pt}\item[]}{\end{list}}
+
+\begin{document}
+
+\begin{center}
+    \textbf{\LARGE José Alberto Gómez García}\\[2pt]
+    \textbf{Software Engineer and Full-Stack Developer} \textbullet{} TypeScript/Node.js \textbullet{} AI/LLMs in production\\[2pt]
+    Jódar (Spain) \textbullet{} Remote (Spain and Europe) \textbullet{} \href{mailto:dev@modejota.com}{dev@modejota.com} \textbullet{} \href{tel:+34620795164}{+34 620 795 164}\\
+    LinkedIn: \href{https://linkedin.com/in/modejota}{linkedin.com/in/modejota} \textbullet{} GitHub: \href{https://github.com/modejota}{github.com/modejota}
+\end{center}
+
+% -------- SUMMARY --------
+\cvsection{Summary}
+
+Software Engineer and full-stack developer with 3 years of fully remote experience building edtech SaaS for UK schools and educational institutions, handling especially sensitive student data (SEND). Backend-leaning, with equal care for UI and UX. Shipped LLM features to production in three products and works directly with clients.
+
+% -------- EXPERIENCE --------
+\cvsection{Experience}
+
+\textbf{Full-Stack Developer} \textbar{} \textbf{Aircury SL} \textbar{} Remote, Spain \hfill September 2023 -- Present
+
+Edtech SaaS for UK clients, working directly with clients and leading the technical delivery of LLM features.
+
+\vspace{1pt}
+\textit{Projects at Aircury:}
+\begin{cvprojects}
+\textbf{Graduated Provision} -- SEND management platform for UK schools \hfill April 2026 -- Present
+\begin{itemize}
+\item Led the technical design and development of a SaaS platform for UK pupils with special educational needs (SEND).
+\item Built with TypeScript, Node.js (Hono), React (TanStack Router/Start, React Query, Vite), Drizzle, PostgreSQL and Sentry, with extensive tests.
+\item Integrated LLMs via AWS Bedrock to suggest data and recommended SEND support actions and to generate reports and analysis, protecting the data with RBAC, audit logging and measures to preserve student anonymity and privacy.
+\end{itemize}
+
+\textbf{CMS Migration} -- Umbraco to Drupal with Aircury Connector \hfill November 2025 -- March 2026
+\begin{itemize}
+\item Designed an end-to-end system to migrate and consolidate an edtech client's websites from Umbraco to Drupal.
+\item Reverse-engineered the source content and built ETL workflows in Python (pandas, scikit-learn) for data cleansing.
+\end{itemize}
+
+\textbf{Aircury Connector} -- ETL and data-integration platform \hfill April 2025 -- October 2025
+\begin{itemize}
+\item Cut new data-integration development time by about 50\% via a configuration-driven data-sourcing layer (PHP, Symfony).
+\item Increased processing throughput up to 8$\times$, with near-linear scaling, by parallelising the data pipeline.
+\item Added AI-based information extraction and new external data-source integrations; contributed to a Next.js admin UI.
+\end{itemize}
+
+\textbf{Powermark} -- AI exam grading used by 400+ UK schools \hfill January 2025 -- March 2025
+\begin{itemize}
+\item Built the initial product's backend (PHP, Symfony), grading exams with LLMs via OpenRouter and refining prompts for accuracy, which reduced manual review and kept operating costs in check.
+\item Designed a fault-tolerant architecture combining synchronous APIs with asynchronous batch processing via callbacks.
+\item Sustained 99.9\%+ uptime through graceful degradation and automatic recovery.
+\end{itemize}
+
+\textbf{Confidential project} -- Cryptocurrency platform MVP \hfill September 2024 -- January 2025
+\begin{itemize}
+\item Built the Python/FastAPI backend (wallets, blockchain networks, cryptography) and the Next.js/React Query frontend.
+\end{itemize}
+
+\textbf{The Careers \& Enterprise Company (CEC) Software Suite} \hfill September 2023 -- August 2024
+\begin{itemize}
+\item Delivered full-stack features (PHP, Symfony, JavaScript, React Query, Webpack, Sentry) for an edtech platform used by hundreds of users and schools across the UK, working directly with the client to define features and improve performance.
+\item Built email automation and personalisation, an analytics module with interactive charts, and complex data migrations.
+\end{itemize}
+\end{cvprojects}
+
+% -------- PROJECTS --------
+\cvsection{Projects}
+
+\textbf{Master's Thesis: Deep Image Prior for Histological Image Deconvolution} -- University of Granada
+\begin{itemize}
+    \item Applied Deep Image Prior (an untrained CNN as image prior) to histological image deconvolution. Graded 9.6/10. Code: \href{https://github.com/modejota/BCD-Net-Deep-Image-Prior}{github.com/modejota/BCD-Net-Deep-Image-Prior}
+\end{itemize}
+
+% -------- SKILLS --------
+\cvsection{Technical Skills}
+
+\textbf{Languages:} TypeScript, JavaScript, PHP, Python, SQL, Java
+
+\textbf{Backend:} Node.js, Hono, NestJS, Symfony, FastAPI, Django, REST APIs, Better Auth
+
+\textbf{Frontend:} React, Next.js, TanStack Router/Start, React Query, Zustand, Vite, Astro, Tailwind CSS, Webpack
+
+\textbf{Data:} PostgreSQL, MySQL, Drizzle ORM, Doctrine, ETL, pandas, scikit-learn
+
+\textbf{AI in production:} LLMs via AWS Bedrock and OpenRouter, prompt engineering, AI-based information extraction
+
+\textbf{Quality and DevOps:} Vitest, Playwright, automated testing, Sentry, Docker, GitHub Actions (CI/CD), RBAC, Scrum
+% -------- EDUCATION --------
+\cvsection{Education}
+
+\textbf{Master's Degree in Computer Engineering} -- University of Granada \hfill 2022 -- 2024
+\begin{itemize}
+    \item Best Academic Record Award (class of 2023--2024), average grade 92/100.
+\end{itemize}
+
+\textbf{Bachelor's Degree in Computer Engineering (Information Technology)} -- University of Granada \hfill 2018 -- 2022
+\begin{itemize}
+    \item Average grade 86/100, with Highest Distinction (top grade) in 14 courses.
+\end{itemize}
+
+% -------- CERTIFICATIONS --------
+\cvsection{Certifications and Languages}
+
+\textbf{Certification:} Cambridge English: B2 First (FCE) \textbullet{} \textbf{Languages:} Spanish (native), English (B2)
+
+\end{document}

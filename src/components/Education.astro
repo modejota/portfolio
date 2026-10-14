@@ -1,0 +1,161 @@
+---
+import { LuExternalLink, LuMedal, LuTrophy } from 'react-icons/lu';
+import type { Lang } from '#/i18n/config';
+import { ui } from '#/i18n/ui';
+import type { Content } from '#/data/types';
+import { getTech } from '#/data/tech';
+import SectionHead from '#/components/SectionHead.astro';
+
+interface Props {
+  lang: Lang;
+  education: Content['education'];
+}
+
+const { lang, education } = Astro.props;
+const t = ui[lang];
+const cefrLabels = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+const card = 'rounded-card border border-line bg-surface';
+const tile = 'flex min-w-0 flex-col gap-1 rounded-[14px] bg-surface-2 px-4 py-3.5';
+const tileLabel = 'font-mono text-[11px] tracking-[0.06em] text-muted uppercase';
+---
+
+<section
+  id="education"
+  class="bg-education [background-image:linear-gradient(var(--color-education)_0%,transparent_22%,transparent_78%,var(--color-education)_100%),radial-gradient(rgba(15,23,42,0.055)_1.1px,transparent_1.4px)] [background-size:100%_100%,24px_24px] [background-repeat:no-repeat,repeat]"
+  aria-labelledby="education-title"
+>
+  <div class="mx-auto flex max-w-wrap flex-col gap-6 px-gutter py-section">
+    <SectionHead class="pb-2" id="education-title" titleA={t.education.titleA} titleB={t.education.titleB} />
+
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(min(420px,100%),1fr))] gap-3.5">
+      {
+        education.degrees.map((degree, i) => (
+          <article class:list={[card, 'flex flex-col gap-4.5 p-[clamp(24px,3.5vw,40px)]']}>
+            <span class="font-mono text-[13px] text-muted">{degree.period}</span>
+            <div class="flex flex-col gap-1.5">
+              <h3 class="text-degree leading-[1.12] font-bold tracking-[-0.02em]">{degree.title}</h3>
+              <span class="text-muted">{degree.school}</span>
+            </div>
+            <dl class="flex flex-wrap items-stretch gap-3">
+              {degree.facts.filter((f) => !f.compact).map((f) => (
+                <div class:list={[tile, 'basis-full']}>
+                  <dt class={tileLabel}>{f.label}</dt>
+                  <dd class="leading-[1.35] font-semibold">{f.value}</dd>
+                  {f.url && (
+                    <a class="inline-flex items-center gap-1 font-mono text-[12px] text-accent [&_svg]:size-3.25" href={f.url} target="_blank" rel="noopener">
+                      {t.education.code}
+                      <LuExternalLink aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
+              ))}
+              {degree.honours.count > 0 && (
+                <div
+                  class:list={[tile, 'group relative flex-1 outline-offset-2', degree.honours.subjects.length > 0 && 'cursor-help']}
+                  tabindex={degree.honours.subjects.length > 0 ? 0 : undefined}
+                  aria-describedby={degree.honours.subjects.length > 0 ? `honours-${i}` : undefined}
+                >
+                  <dt class={tileLabel}>{t.education.honours}</dt>
+                  <dd class="inline-flex items-center gap-1.5 leading-[1.35] font-semibold [&_svg]:size-4 [&_svg]:text-gold">
+                    <LuMedal aria-hidden="true" />
+                    {t.education.honoursCount(degree.honours.count)}
+                  {degree.honours.subjects.length > 0 && (
+                    <ul
+                      id={`honours-${i}`}
+                      role="tooltip"
+                      class="invisible absolute bottom-full left-0 z-10 mb-2 flex w-max max-w-72 flex-col gap-1 rounded-xl bg-fg px-3.5 py-3 text-[13px] font-normal text-white opacity-0 shadow-lg transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100 motion-reduce:transition-none"
+                    >
+                      {degree.honours.subjects.map((s) => <li>{s}</li>)}
+                      {degree.honours.note && <li class="mt-1 border-t border-white/20 pt-1.5 opacity-75">{degree.honours.note}</li>}
+                    </ul>
+                  )}
+                  </dd>
+                </div>
+              )}
+              {degree.facts.filter((f) => f.compact).map((f) => (
+                <div class:list={[tile, 'flex-1']}>
+                  <dt class={tileLabel}>{f.label}</dt>
+                  <dd class="leading-[1.35] font-semibold">{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class:list={[card, 'flex flex-wrap items-center gap-x-5 gap-y-2 rounded-[18px] px-5 py-3.5 [&_svg]:size-5 [&_svg]:flex-none [&_svg]:text-gold']}>
+      <div class="flex min-w-0 items-center gap-3.5">
+        <LuTrophy aria-hidden="true" />
+        {
+          education.award.url ? (
+            <a class="inline-flex items-center gap-1.5 leading-snug font-semibold underline decoration-line underline-offset-4 hover:text-accent [&_svg]:size-3.5! [&_svg]:text-muted!" href={education.award.url} target="_blank" rel="noopener">
+              {education.award.title}
+              <LuExternalLink aria-hidden="true" />
+            </a>
+          ) : (
+            <span class="leading-snug font-semibold">{education.award.title}</span>
+          )
+        }
+      </div>
+      <p class="flex-[1_1_300px] text-[14px] leading-relaxed text-muted">{education.award.detail}</p>
+      <span class="font-mono text-[12px] text-muted">{education.award.year}</span>
+    </div>
+
+    <div class="flex flex-wrap gap-3.5">
+      <div class:list={[card, 'flex min-w-0 flex-[2_1_560px] flex-col gap-4.5 p-[clamp(24px,3.5vw,36px)]']}>
+        <h3 class="text-[24px] font-bold tracking-[-0.02em]">{t.education.certifications}</h3>
+        <ul class="grid grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-2.5" role="list">
+          {
+            education.certifications.map((cert) => {
+              const tech = getTech(cert.icon, lang);
+              const Icon = tech.Icon;
+              return (
+                <li class="flex items-start gap-3.5 rounded-[18px] bg-surface-2 p-4.5">
+                  <span
+                    class="flex size-10 flex-none items-center justify-center rounded-xl [&_svg]:size-5"
+                    style={`color: ${tech.color}; background-color: ${tech.tint}`}
+                    aria-hidden="true"
+                  >
+                    <Icon />
+                  </span>
+                  <div class="flex min-w-0 flex-col gap-1.5">
+                    <span class="leading-[1.35] font-semibold">{cert.name}</span>
+                    <span class="text-[14px] text-muted">{cert.issuer} · {cert.year}</span>
+                    {cert.url && (
+                      <a class="inline-flex items-center gap-1 font-mono text-[12px] text-accent [&_svg]:size-3.25" href={cert.url} target="_blank" rel="noopener">
+                        {t.education.verify}
+                        <LuExternalLink aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </div>
+
+      <div id="languages" class:list={[card, 'flex min-w-0 flex-[1_1_340px] flex-col gap-5 p-[clamp(24px,3.5vw,36px)]']}>
+        <h3 class="text-[24px] font-bold tracking-[-0.02em]">{t.education.languages}</h3>
+        {
+          education.languages.map((l) => (
+            <div class="flex flex-col gap-2">
+              <div class="flex items-baseline justify-between gap-3">
+                <span class="font-semibold">{l.name}</span>
+                <span class="font-mono text-[12px] font-bold text-accent">{l.level}</span>
+              </div>
+              <div class="grid grid-cols-6 gap-1" role="img" aria-label={`${l.name}: ${l.level}`}>
+                {cefrLabels.map((_, i) => <span class:list={['h-2 rounded-full', i < l.cefr ? 'bg-accent' : 'bg-line']} />)}
+              </div>
+              <span class="text-[13px] text-muted">{l.note}</span>
+            </div>
+          ))
+        }
+        <div class="grid grid-cols-6 gap-1 border-t border-line pt-2.5 font-mono text-[10px] text-muted" aria-hidden="true">
+          {cefrLabels.map((c) => <span>{c}</span>)}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

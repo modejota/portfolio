@@ -1,0 +1,114 @@
+---
+import { LuArrowUpRight, LuCookingPot, LuFolderCode, LuGitMerge, LuGitPullRequest, LuImage } from 'react-icons/lu';
+import type { Lang } from '#/i18n/config';
+import { ui } from '#/i18n/ui';
+import type { Content } from '#/data/types';
+import SectionHead from '#/components/SectionHead.astro';
+import TechBadgeList from '#/components/TechBadgeList.astro';
+
+interface Props {
+  lang: Lang;
+  projects: Content['projects'];
+  openSource: Content['openSource'];
+}
+
+const { lang, projects, openSource } = Astro.props;
+const t = ui[lang];
+const linkClass = 'inline-flex items-center gap-1.5 hover:text-accent [&_svg]:size-3.5';
+const panel = 'flex flex-col rounded-card border border-line bg-surface px-6 py-2';
+const panelHeader = 'flex flex-wrap justify-between gap-x-4 gap-y-2 py-4';
+const subheading ='inline-flex items-center gap-2.5 font-semibold [&_svg]:size-4.5 [&_svg]:text-accent';
+---
+
+<section id="projects" class="bg-bg" aria-labelledby="projects-title">
+  <div class="mx-auto flex max-w-wrap flex-col gap-8 px-gutter py-section">
+    <SectionHead id="projects-title" titleA={t.projects.titleA} titleB={t.projects.titleB} intro={t.projects.intro} />
+
+    <div class={panel}>
+    <div class={panelHeader}>
+      <h3 class={subheading}>
+        <LuFolderCode aria-hidden="true" />
+        {t.projects.personal}
+      </h3>
+      <span class="font-mono text-[12px] text-muted">{t.projects.personalNote}</span>
+    </div>
+    {projects.length > 0 ? (
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-3.5 border-t border-line py-4">
+      {
+        projects.map((p) => (
+          <article class="flex flex-col gap-1 rounded-card border border-line bg-surface p-3 transition-[transform,border-color] duration-250 ease-in-out hover:-translate-y-0.75 hover:border-accent motion-reduce:transition-none">
+            <div class="relative flex aspect-16/10 items-center justify-center overflow-hidden rounded-tile border border-line bg-surface-2 text-muted">
+              {p.image ? (
+                <img class="absolute inset-0 size-full object-cover" src={p.image} alt="" loading="lazy" width="640" height="400" />
+              ) : (
+                <span class="flex flex-col items-center gap-2 font-mono text-[11px] [&_svg]:size-5.5">
+                  <LuImage aria-hidden="true" />
+                  {t.screenshotPlaceholder}
+                </span>
+              )}
+              <span class="absolute top-3 left-3 rounded-full border border-line bg-surface px-3 py-1.5 text-[13px] font-semibold text-fg">{p.kind}</span>
+            </div>
+            <div class="flex grow flex-col gap-3 px-3 pt-4 pb-3">
+              <div class="flex items-baseline justify-between gap-3">
+                <h3 class="text-[21px] font-bold tracking-[-0.02em]">{p.name}</h3>
+                <span class="font-mono text-[12px] whitespace-nowrap text-muted">{p.metric}</span>
+              </div>
+              <p class="grow text-[15px] leading-[1.55] text-muted">{p.description}</p>
+              <TechBadgeList techs={p.tech} lang={lang} />
+              {(p.liveUrl || p.codeUrl) && (
+                <div class="flex gap-5 border-t border-line pt-3 font-mono text-[13px]">
+                  {p.liveUrl && (
+                    <a class={linkClass} href={p.liveUrl} target="_blank" rel="noopener">
+                      {t.projects.live}
+                      <LuArrowUpRight aria-hidden="true" />
+                    </a>
+                  )}
+                  {p.codeUrl && (
+                    <a class={linkClass} href={p.codeUrl} target="_blank" rel="noopener">
+                      {t.projects.code}
+                      <LuArrowUpRight aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
+              )}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+    ) : (
+    <div class="flex flex-col items-center gap-3 border-t border-line pt-8 pb-10 text-center">
+      <span class="flex size-12 items-center justify-center rounded-full bg-surface-2 text-accent [&_svg]:size-6" aria-hidden="true">
+        <LuCookingPot />
+      </span>
+      <p class="font-semibold">{t.projects.emptyTitle}</p>
+      <p class="max-w-105 text-[15px] leading-[1.55] text-muted">{t.projects.emptyText}</p>
+    </div>
+    )}
+    </div>
+
+    {
+      openSource.length > 0 && (
+        <div class={panel}>
+          <div class={panelHeader}>
+            <h3 class={subheading}>
+              <LuGitPullRequest aria-hidden="true" />
+              {t.projects.openSource}
+            </h3>
+            <span class="font-mono text-[12px] text-muted">{t.projects.openSourceNote}</span>
+          </div>
+          {openSource.map((o) => (
+            <a class="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line py-4 hover:text-accent" href={o.url} target="_blank" rel="noopener">
+              <span class="shrink-0 grow-0 basis-37.5 font-mono text-[13px] text-muted">{o.repo}</span>
+              <span class="flex-[1_1_320px] font-medium">{o.title}</span>
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-line px-2.5 py-1 text-[13px] font-medium [&_svg]:size-3.5 [&_svg]:text-merged">
+                <LuGitMerge aria-hidden="true" />
+                {o.status}
+              </span>
+            </a>
+          ))}
+        </div>
+      )
+    }
+  </div>
+</section>

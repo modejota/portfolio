@@ -1,0 +1,27 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'a'> {
+  variant?: 'primary' | 'ghost' | 'onAccent' | 'outlineLight';
+}
+
+const { variant = 'primary', class: className, ...rest } = Astro.props;
+
+const variants = {
+  primary: 'border-fg bg-fg text-bg hover:border-accent hover:bg-accent hover:text-white',
+  ghost: 'border-fg bg-surface hover:border-accent hover:text-accent',
+  onAccent: 'border-white bg-white text-accent hover:text-fg',
+  outlineLight: 'border-white/70 text-white hover:bg-white/12',
+};
+---
+
+<a
+  class:list={[
+    'inline-flex min-h-12.5 items-center gap-2.5 rounded-full border px-6 text-[15px] font-semibold transition-colors duration-200 motion-reduce:transition-none [&_svg]:size-4',
+    variants[variant],
+    className,
+  ]}
+  {...rest}
+>
+  <slot />
+</a>

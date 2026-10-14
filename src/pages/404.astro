@@ -1,0 +1,34 @@
+---
+import '#/styles/global.css';
+import Button from '#/components/Button.astro';
+---
+
+<!doctype html>
+<html lang="en" class="scheme-light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>404 — Page not found</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;600;800&display=swap"
+    />
+  </head>
+  <body class="bg-bg bg-[radial-gradient(var(--color-pattern)_1px,transparent_1.3px)] bg-size-[22px_22px] font-sans text-fg antialiased">
+    <main class="mx-auto flex min-h-screen max-w-wrap flex-col justify-center gap-6 px-gutter">
+      <span class="font-mono text-[12px] tracking-[0.08em] text-accent">404</span>
+      <h1 class="text-[clamp(48px,8vw,104px)] leading-[0.9] font-extrabold tracking-[-0.045em]">
+        Page not <span class="font-serif font-normal text-accent italic">found.</span>
+      </h1>
+      <p class="text-muted" lang="es">Página no encontrada.</p>
+      <div class="flex flex-wrap gap-3 pt-1">
+        <Button href="/">Go home</Button>
+        <Button variant="ghost" href="/es/" lang="es">Ir al inicio</Button>
+      </div>
+    </main>
+  </body>
+</html>

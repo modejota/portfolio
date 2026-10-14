@@ -1,0 +1,38 @@
+---
+import BaseLayout from '#/layouts/BaseLayout.astro';
+import type { Lang } from '#/i18n/config';
+import { content } from '#/data/content';
+import Header from '#/components/Header.astro';
+import Hero from '#/components/Hero.astro';
+import Stack from '#/components/Stack.astro';
+import Experience from '#/components/Experience.astro';
+import Education from '#/components/Education.astro';
+import AiWorkflow from '#/components/AiWorkflow.astro';
+import Projects from '#/components/Projects.astro';
+import Recommendations from '#/components/Recommendations.astro';
+import Contact from '#/components/Contact.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = content[lang];
+const showRecommendations = false;
+const fullName = `${c.person.firstName} ${c.person.lastName}`;
+---
+
+<BaseLayout lang={lang} title={c.meta.title} description={c.meta.description} personName={fullName} jobTitle={c.person.role}>
+  <div id="top"></div>
+  <Header lang={lang} name={fullName} title={c.meta.title} />
+  <main id="main">
+    <Hero lang={lang} person={c.person} />
+    <Stack lang={lang} groups={c.skills} />
+    <Experience lang={lang} experience={c.experience} />
+    <Education lang={lang} education={c.education} />
+    <AiWorkflow lang={lang} ai={c.ai} />
+    <Projects lang={lang} projects={c.projects} openSource={c.openSource} />
+    {showRecommendations && <Recommendations lang={lang} recommendations={c.recommendations} />}
+  </main>
+  <Contact lang={lang} cvUrl={c.person.cvUrl} fullName={fullName} />
+</BaseLayout>

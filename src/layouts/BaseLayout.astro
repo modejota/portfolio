@@ -1,0 +1,132 @@
+---
+import '#/styles/global.css';
+import { homePath, languages, langs, defaultLang, type Lang } from '#/i18n/config';
+import { ui } from '#/i18n/ui';
+import { profile } from '#/data/profile';
+import { content } from '#/data/content';
+import { getTech } from '#/data/tech';
+import photo from '#/assets/jose-alberto.jpg';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  personName: string;
+  jobTitle: string;
+}
+
+const { lang, title, description, personName, jobTitle } = Astro.props;
+const t = ui[lang];
+const c = content[lang];
+const base = Astro.site ?? Astro.url;
+const abs = (path: string) => new URL(path, base).href;
+const canonical = abs(homePath(lang));
+const siteUrl = abs('/');
+const ogImage = abs(`/og/og-${lang}.jpg`);
+const ogImageAlt = `${personName} — ${jobTitle}`;
+
+// Person + ProfilePage + WebSite graph: lets Google tie the page, the person and their profiles together
+const personId = `${siteUrl}#person`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ProfilePage',
+      '@id': `${canonical}#profile`,
+      url: canonical,
+      name: title,
+      description,
+      inLanguage: languages[lang].htmlLang,
+      dateModified: new Date().toISOString().slice(0, 10),
+      isPartOf: { '@id': `${siteUrl}#website` },
+      primaryImageOfPage: ogImage,
+      mainEntity: { '@id': personId },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}#website`,
+      url: siteUrl,
+      name: personName,
+      inLanguage: langs.map((l) => languages[l].htmlLang),
+      publisher: { '@id': personId },
+    },
+    {
+      '@type': 'Person',
+      '@id': personId,
+      name: personName,
+      givenName: c.person.firstName,
+      familyName: c.person.lastName,
+      jobTitle,
+      description: c.person.bio,
+      url: siteUrl,
+      image: abs(photo.src),
+      email: `mailto:${profile.email}`,
+      address: { '@type': 'PostalAddress', addressLocality: 'Jódar', addressRegion: 'Jaén', addressCountry: 'ES' },
+      worksFor: { '@type': 'Organization', name: 'Aircury' },
+      alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universidad de Granada', url: 'https://www.ugr.es' },
+      knowsLanguage: c.education.languages.map((l) => l.name),
+      knowsAbout: c.skills.filter((g) => g.id !== 'practices').flatMap((g) => g.items.map((k) => getTech(k, lang).label)),
+      sameAs: [profile.linkedin.url, profile.github.url],
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang={languages[lang].htmlLang} class="scroll-pt-22 scroll-smooth scheme-light motion-reduce:scroll-auto">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f6f6f3" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={personName} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <!-- Bing reads content-language rather than hreflang -->
+    <meta http-equiv="content-language" content={languages[lang].htmlLang} />
+    <link rel="canonical" href={canonical} />
+    {langs.map((l) => <link rel="alternate" hreflang={languages[l].htmlLang} href={abs(homePath(l))} />)}
+    <link rel="alternate" hreflang="x-default" href={abs(homePath(defaultLang))} />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content={personName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={languages[lang].ogLocale} />
+    {langs.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={languages[l].ogLocale} />)}
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta property="profile:first_name" content={c.person.firstName} />
+    <meta property="profile:last_name" content={c.person.lastName} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="generator" content={Astro.generator} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap"
+    />
+
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)}></script>
+  </head>
+  <body class="bg-bg font-sans text-fg antialiased [text-rendering:optimizeLegibility]">
+    <a class="absolute -top-15 left-4 z-100 rounded-full bg-fg px-4 py-2.5 font-semibold text-bg focus:top-3" href="#main">{t.skipToContent}</a>
+    <slot />
+  </body>
+</html>

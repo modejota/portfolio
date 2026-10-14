@@ -1,0 +1,38 @@
+---
+import { LuArrowUp, LuArrowUpRight } from 'react-icons/lu';
+import type { Lang } from '#/i18n/config';
+import { ui } from '#/i18n/ui';
+import { profile } from '#/data/profile';
+import Button from '#/components/Button.astro';
+import ChannelPills from '#/components/ChannelPills.astro';
+
+interface Props {
+  lang: Lang;
+  cvUrl: string;
+  fullName: string;
+}
+
+const { lang, cvUrl, fullName } = Astro.props;
+const t = ui[lang];
+---
+
+<footer id="contact" class="bg-accent text-white" aria-labelledby="contact-title">
+  <div class="mx-auto flex max-w-wrap flex-wrap gap-x-16 gap-y-12 px-gutter pt-section pb-18">
+    <div class="flex min-w-0 flex-[999_1_560px] flex-col gap-7">
+      <span class="font-mono text-[12px] tracking-[0.08em] opacity-85">{t.contact.eyebrow}</span>
+      <h2 id="contact-title" class="text-contact leading-[0.95] font-extrabold tracking-[-0.045em]">
+        {t.contact.titleA}<br /><span class="font-serif font-normal italic">{t.contact.titleB}</span>
+      </h2>
+      <p class="max-w-130 text-[18px] leading-normal opacity-90">{t.contact.intro}</p>
+      <div class="flex flex-wrap gap-2.5">
+        <Button variant="onAccent" href={`mailto:${profile.email}`}>{t.emailMe}<LuArrowUpRight aria-hidden="true" /></Button>
+        <Button variant="outlineLight" href={cvUrl} download={cvUrl !== '#' ? true : undefined}>{t.downloadCv}</Button>
+      </div>
+      <ChannelPills onAccent />
+    </div>
+  </div>
+  <div class="mx-auto flex max-w-wrap flex-wrap justify-between gap-3 px-gutter pt-6 pb-8 font-mono text-[12px] opacity-85">
+    <span>© {new Date().getFullYear()} {fullName}</span>
+    <a class="inline-flex items-center gap-1.5 text-white [&_svg]:size-3.25" href="#top"><LuArrowUp aria-hidden="true" />{t.backToTop}</a>
+  </div>
+</footer>

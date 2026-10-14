@@ -1,0 +1,53 @@
+---
+import { Picture } from 'astro:assets';
+import { LuArrowRight, LuDownload, LuMapPin } from 'react-icons/lu';
+import type { Lang } from '#/i18n/config';
+import { ui } from '#/i18n/ui';
+import type { Content } from '#/data/types';
+import Button from '#/components/Button.astro';
+import ChannelPills from '#/components/ChannelPills.astro';
+import photo from '#/assets/jose-alberto.jpg';
+
+interface Props {
+  lang: Lang;
+  person: Content['person'];
+}
+
+const { lang, person } = Astro.props;
+const t = ui[lang];
+const fullName = `${person.firstName} ${person.lastName}`;
+---
+
+<section class="bg-bg bg-[radial-gradient(var(--color-pattern)_1px,transparent_1.3px)] bg-size-[22px_22px]" aria-labelledby="hero-name">
+  <div class="mx-auto flex max-w-wrap flex-wrap items-stretch gap-x-14 gap-y-12 px-gutter pt-[clamp(56px,8vw,112px)] pb-[clamp(56px,8vw,104px)]">
+    <div class="flex min-w-0 flex-[999_1_560px] flex-col justify-center gap-6.5">
+      <h1 id="hero-name" class="text-display leading-[0.9] font-extrabold tracking-[-0.045em]">{person.firstName}<br />{person.lastName}</h1>
+      <p class="font-serif text-role leading-[1.05] font-normal text-accent italic">{person.role}</p>
+      <p class="max-w-180 text-tagline leading-[1.4] tracking-[-0.012em]">{person.tagline}</p>
+      <p class="max-w-150 leading-[1.65] text-muted">{person.bio}</p>
+      <div class="flex flex-wrap gap-3 pt-1">
+        <Button href="#contact">{t.getInTouch}<LuArrowRight aria-hidden="true" /></Button>
+        <Button variant="ghost" href={person.cvUrl} download={person.cvUrl !== '#' ? true : undefined}>{t.downloadCv}<LuDownload aria-hidden="true" /></Button>
+      </div>
+    </div>
+
+    <div class="flex max-w-100 flex-[1_1_360px] flex-col gap-4 self-center">
+      <div class="relative aspect-4/5 w-full overflow-hidden rounded-card border border-line bg-surface-2">
+        <Picture
+          class="absolute inset-0 size-full object-cover"
+          src={photo}
+          alt={fullName}
+          formats={['avif', 'webp']}
+          widths={[400, 800]}
+          sizes="(min-width: 1024px) 400px, 100vw"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <span class="absolute top-4 right-4 inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 py-1.5 font-mono text-[11px] text-fg [&_svg]:size-3">
+          <LuMapPin aria-hidden="true" />{person.location}
+        </span>
+      </div>
+      <ChannelPills class="justify-center" />
+    </div>
+  </div>
+</section>

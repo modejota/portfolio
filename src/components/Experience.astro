@@ -1,0 +1,79 @@
+---
+import type { Lang } from '#/i18n/config';
+import { ui } from '#/i18n/ui';
+import type { Experience } from '#/data/types';
+import type { TechKey } from '#/data/tech';
+import SectionHead from '#/components/SectionHead.astro';
+import TechBadgeList from '#/components/TechBadgeList.astro';
+
+interface Props {
+  lang: Lang;
+  experience: Experience;
+}
+
+const { lang, experience } = Astro.props;
+const t = ui[lang];
+
+const allTech = [...new Set<TechKey>(experience.projects.flatMap((p) => p.tech))];
+---
+
+<section
+  id="experience"
+  class="bg-experience bg-[linear-gradient(var(--color-pattern)_1px,transparent_1px),linear-gradient(90deg,var(--color-pattern)_1px,transparent_1px)] bg-size-[56px_56px]"
+  aria-labelledby="experience-title"
+>
+  <div class="mx-auto flex max-w-wrap flex-col gap-7 px-gutter py-section">
+    <SectionHead id="experience-title" titleA={t.experience.titleA} titleB={t.experience.titleB} intro={experience.intro} />
+
+    <article class="flex flex-col gap-7 rounded-card border border-line bg-surface p-[clamp(24px,4vw,44px)]">
+      <div class="flex flex-wrap items-start gap-x-8 gap-y-5">
+        <div class="flex size-18 flex-none items-center justify-center overflow-hidden rounded-[20px] border border-line bg-surface-2 font-mono text-[11px] text-muted">
+          {experience.logo ? <img class="size-full object-contain" src={experience.logo} alt="" width="72" height="72" /> : t.logoPlaceholder}
+        </div>
+        <div class="flex min-w-0 flex-[1_1_420px] flex-col gap-2">
+          <h3 class="text-company font-bold tracking-tight">{experience.company}</h3>
+          <p class="text-muted">{experience.location} · <span class="font-mono text-[13px]">{experience.period}</span></p>
+          <p class="mt-1.5 max-w-175 leading-[1.6]">{experience.summary}</p>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-3 border-t border-line pt-5.5">
+        <h4 class="font-mono text-[12px] font-medium tracking-[0.08em] text-muted uppercase">{t.experience.acrossAll}</h4>
+        <TechBadgeList techs={allTech} lang={lang} />
+      </div>
+    </article>
+
+    <div class="flex items-baseline gap-3.5 px-1 pt-4">
+      <h3 class="text-[24px] font-bold tracking-[-0.02em]">{t.experience.projectsTitle(experience.company)}</h3>
+      <span class="font-mono text-[13px] text-muted">{t.experience.projectsCount(experience.projects.length)}</span>
+    </div>
+
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(min(420px,100%),1fr))] gap-3.5">
+      {
+        experience.projects.map((project) => (
+          <article class="flex flex-col gap-4 rounded-card border border-line bg-surface p-[clamp(22px,3vw,32px)] transition-[transform,border-color] duration-250 ease-in-out hover:-translate-y-0.75 hover:border-accent motion-reduce:transition-none">
+            <div class="flex flex-wrap justify-between gap-x-4 gap-y-1.5 font-mono text-[12px] text-muted">
+              {project.period && <span>{project.period}</span>}
+              <span class="ml-auto text-accent">{project.role}</span>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <h4 class="text-[22px] leading-[1.2] font-bold tracking-[-0.02em]">{project.name}</h4>
+              <span class="text-[14px] text-muted">{project.domain}</span>
+            </div>
+            <p class="leading-[1.55]">{project.description}</p>
+            <ul class="flex flex-col gap-2.25 text-[15px]">
+              {
+                project.highlights.map((h) => (
+                  <li class="relative pl-5.5 leading-[1.55] before:absolute before:top-[0.75em] before:left-0 before:h-px before:w-2.5 before:bg-accent before:content-['']">
+                    {h}
+                  </li>
+                ))
+              }
+            </ul>
+            {project.tech.length > 0 && <TechBadgeList class="mt-auto border-t border-line pt-3.5" techs={project.tech} lang={lang} />}
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

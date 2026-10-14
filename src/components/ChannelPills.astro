@@ -1,0 +1,32 @@
+---
+import { channels } from '#/data/profile';
+import ContactLogo from '#/components/ContactLogo.astro';
+
+interface Props {
+  onAccent?: boolean;
+  class?: string;
+}
+
+const { onAccent = false, class: className } = Astro.props;
+---
+
+<ul class:list={['flex flex-wrap gap-2.5', className]} role="list">
+  {
+    channels.map((l) => (
+      <li>
+        <a
+          class:list={[
+            'inline-flex min-h-12 items-center gap-2.5 rounded-full border pr-4.5 pl-2.5 text-[15px] font-semibold',
+            onAccent ? 'border-white/45 text-white hover:bg-white/12' : 'border-line bg-surface hover:border-accent hover:text-accent',
+          ]}
+          href={l.href}
+          target={l.external ? '_blank' : undefined}
+          rel={l.external ? 'me noopener' : undefined}
+        >
+          <ContactLogo kind={l.kind} onAccent={onAccent} />
+          {l.handle}
+        </a>
+      </li>
+    ))
+  }
+</ul>

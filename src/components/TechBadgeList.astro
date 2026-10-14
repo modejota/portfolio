@@ -1,0 +1,18 @@
+---
+import type { Lang } from '#/i18n/config';
+import type { TechKey } from '#/data/tech';
+import TechBadge from '#/components/react/TechBadge';
+
+interface Props {
+  techs: TechKey[];
+  lang: Lang;
+  inverted?: boolean;
+  class?: string;
+}
+
+const { techs, lang, inverted = false, class: className } = Astro.props;
+---
+
+<ul class:list={['flex flex-wrap gap-2', className]} role="list">
+  {techs.map((tech) => <li><TechBadge tech={tech} lang={lang} size="sm" inverted={inverted} /></li>)}
+</ul>

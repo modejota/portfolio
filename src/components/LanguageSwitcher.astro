@@ -1,0 +1,66 @@
+---
+import { homePath, languages, langs, type Lang } from '#/i18n/config';
+import { ui } from '#/i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+
+<nav data-lang-switcher class="inline-flex rounded-full border border-line bg-surface p-0.75" aria-label={t.languageLabel}>
+  {
+    langs.map((l) => {
+      const current = l === lang;
+      return (
+        <a
+          class:list={[
+            'group inline-flex min-h-9.5 items-center gap-2 rounded-full pr-3 pl-2 font-mono text-[12px] tracking-[0.08em]',
+            current ? 'bg-fg text-bg' : 'text-muted hover:text-accent',
+          ]}
+          href={homePath(l)}
+          hreflang={languages[l].htmlLang}
+          lang={languages[l].htmlLang}
+          data-lang={l}
+          aria-current={current ? 'true' : undefined}
+          aria-label={languages[l].label}
+        >
+          <span
+            class:list={[
+              'inline-flex h-3.5 w-5 flex-none overflow-hidden rounded-[3px] shadow-[0_0_0_1px_rgba(128,128,128,0.35)] [&_svg]:size-full',
+              { 'opacity-75 saturate-[.35] group-hover:opacity-100 group-hover:saturate-100': !current },
+            ]}
+            aria-hidden="true"
+          >
+            {l === 'en' ? (
+              <svg viewBox="0 0 60 30" preserveAspectRatio="none">
+                <rect width="60" height="30" fill="#012169" />
+                <path d="M0,0 L60,30 M60,0 L0,30" stroke="#FFFFFF" stroke-width="6" />
+                <path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="2" />
+                <path d="M30,0 V30 M0,15 H60" stroke="#FFFFFF" stroke-width="10" />
+                <path d="M30,0 V30 M0,15 H60" stroke="#C8102E" stroke-width="6" />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 60 40" preserveAspectRatio="none">
+                <rect width="60" height="40" fill="#AA151B" />
+                <rect y="10" width="60" height="20" fill="#F1BF00" />
+              </svg>
+            )}
+          </span>
+          {languages[l].short}
+        </a>
+      );
+    })
+  }
+</nav>
+
+<script>
+  // Remember an explicit language choice so the home page stops following the browser language
+  document.querySelectorAll<HTMLAnchorElement>('[data-lang-switcher] a[data-lang]').forEach((link) => {
+    link.addEventListener('click', () => {
+      document.cookie = `lang=${link.dataset.lang}; path=/; max-age=31536000; samesite=lax; secure`;
+    });
+  });
+</script>

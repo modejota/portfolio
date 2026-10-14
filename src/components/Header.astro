@@ -1,0 +1,45 @@
+---
+import { homePath, type Lang } from '#/i18n/config';
+import { ui } from '#/i18n/ui';
+import LanguageSwitcher from '#/components/LanguageSwitcher.astro';
+import ShareButton from '#/components/ShareButton.astro';
+
+interface Props {
+  lang: Lang;
+  name: string;
+  title: string;
+}
+
+const { lang, name, title } = Astro.props;
+const t = ui[lang];
+
+const links = [
+  { href: '#stack', label: t.nav.stack },
+  { href: '#experience', label: t.nav.experience },
+  { href: '#education', label: t.nav.education },
+  { href: '#ai', label: t.nav.ai },
+  { href: '#projects', label: t.nav.projects },
+  { href: '#contact', label: t.nav.contact },
+];
+---
+
+<header class="sticky top-0 z-20 border-b border-line bg-bg/90 backdrop-blur-[10px] backdrop-saturate-[1.4]">
+  <div class="mx-auto flex min-h-18 max-w-wrap flex-wrap items-center justify-between gap-6 px-gutter">
+    <a
+      class="inline-flex size-10 items-center justify-center rounded-[11px] bg-accent pr-0.5 text-[17px] font-extrabold tracking-[-0.06em] text-white transition-transform hover:-rotate-6 motion-reduce:transition-none"
+      href={homePath(lang)}
+      aria-label={name}
+    >
+      <span aria-hidden="true">JA</span>
+    </a>
+    <nav class="max-[960px]:hidden" aria-label={t.sectionsLabel}>
+      <ul class="flex gap-6.5 font-mono text-[12px] tracking-[0.08em] uppercase" role="list">
+        {links.map((link) => <li><a class="hover:text-accent" href={link.href}>{link.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="flex items-center gap-2.5">
+      <ShareButton lang={lang} title={title} />
+      <LanguageSwitcher lang={lang} />
+    </div>
+  </div>
+</header>

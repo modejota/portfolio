@@ -1,0 +1,12 @@
+{
+  "name": "José Alberto Gómez García",
+  "short_name": "José Alberto",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ],
+  "theme_color": "#2840e6",
+  "background_color": "#f6f6f3",
+  "display": "browser",
+  "start_url": "/"
+}

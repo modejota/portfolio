@@ -1,0 +1,42 @@
+---
+import { LuQuote } from 'react-icons/lu';
+import type { Lang } from '#/i18n/config';
+import { ui } from '#/i18n/ui';
+import type { Content } from '#/data/types';
+import SectionTitle from '#/components/SectionTitle.astro';
+
+interface Props {
+  lang: Lang;
+  recommendations: Content['recommendations'];
+}
+
+const { lang, recommendations } = Astro.props;
+const t = ui[lang];
+---
+
+{
+  recommendations.length > 0 && (
+    <section class="border-t border-line bg-surface" aria-labelledby="recs-title">
+      <div class="mx-auto flex max-w-wrap flex-col gap-10 px-gutter py-section">
+        <SectionTitle id="recs-title" titleA={t.recommendations.title} />
+        <div class="grid grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] gap-10">
+        {recommendations.map((r) => (
+          <figure class="flex min-w-0 flex-col gap-5">
+            <span class="size-7 text-accent" aria-hidden="true">
+              <LuQuote size={28} />
+            </span>
+            <blockquote class="font-serif text-quote leading-tight font-normal italic">{r.quote}</blockquote>
+            <figcaption class="mt-auto flex items-center gap-3">
+              <span class="size-11 flex-none rounded-full border border-line bg-surface-2" aria-hidden="true" />
+              <span class="min-w-0">
+                <span class="block font-semibold">{r.name}</span>
+                <span class="block text-[14px] text-muted">{r.role}</span>
+              </span>
+            </figcaption>
+          </figure>
+        ))}
+        </div>
+      </div>
+    </section>
+  )
+}

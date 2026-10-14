@@ -1,0 +1,49 @@
+---
+import type { Lang } from '#/i18n/config';
+import { ui } from '#/i18n/ui';
+import type { Content } from '#/data/types';
+import SectionTitle from '#/components/SectionTitle.astro';
+import SplitSection from '#/components/SplitSection.astro';
+import TechBadgeList from '#/components/TechBadgeList.astro';
+
+interface Props {
+  lang: Lang;
+  ai: Content['ai'];
+}
+
+const { lang, ai } = Astro.props;
+const t = ui[lang];
+const label = 'font-mono text-[12px] font-medium tracking-[0.08em] uppercase opacity-60';
+---
+
+<section
+  id="ai"
+  class="bg-ai bg-[repeating-linear-gradient(135deg,rgba(255,255,255,0.045)_0_1px,transparent_1px_16px)] text-ai-fg"
+  aria-labelledby="ai-title"
+>
+  <SplitSection mainClass="flex flex-col gap-12">
+    <Fragment slot="aside">
+      <SectionTitle id="ai-title" titleA={t.ai.titleA} titleB={t.ai.titleB} accent={false} />
+      <p class="leading-[1.55] opacity-[0.72]">{t.ai.intro}</p>
+    </Fragment>
+
+    <p class="max-w-190 text-statement leading-[1.3] tracking-[-0.02em]">{ai.statement}</p>
+
+    <ol class="grid grid-cols-1 border-t border-ai-fg/30 sm:grid-cols-2 lg:grid-cols-3" role="list">
+      {
+        ai.steps.map((step, i) => (
+          <li class="flex flex-col gap-2.5 pt-6 pr-6 pb-2">
+            <span class="font-mono text-[12px] opacity-60">{String(i + 1).padStart(2, '0')}</span>
+            <span class="text-[20px] font-bold tracking-[-0.02em]">{step.title}</span>
+            <span class="text-[15px] leading-[1.55] opacity-75">{step.text}</span>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="flex flex-col gap-3.5">
+      <h3 class={label}>{t.ai.toolkit}</h3>
+      <TechBadgeList techs={ai.tools} lang={lang} inverted />
+    </div>
+  </SplitSection>
+</section>
