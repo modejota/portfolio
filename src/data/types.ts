@@ -86,11 +86,8 @@ export interface Content {
   };
   projects: {
     name: string;
-    kind: string;
-    metric: string;
     description: string;
     tech: TechKey[];
-    image?: string;
     liveUrl?: string;
     codeUrl?: string;
   }[];

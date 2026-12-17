@@ -1,0 +1,32 @@
+{
+  "personal": [
+    {
+      "id": "msc-thesis-dip",
+      "cvTitle": {
+        "en": "Master's Thesis: Deep Image Prior for Histological Image Deconvolution",
+        "es": "Trabajo fin de máster: Deep Image Prior para la deconvolución de imágenes histológicas"
+      },
+      "org": {
+        "en": "University of Granada",
+        "es": "Universidad de Granada"
+      },
+      "link": {
+        "url": "https://github.com/modejota/BCD-Net-Deep-Image-Prior",
+        "label": "github.com/modejota/BCD-Net-Deep-Image-Prior"
+      },
+      "tags": [
+        "ml",
+        "research",
+        "python"
+      ],
+      "bullets": [
+        {
+          "id": "msc-thesis-dip-main",
+          "en": "Applied Deep Image Prior (an untrained CNN as image prior) to histological image deconvolution. Graded 9.6/10. Code: {link}",
+          "es": "Apliqué Deep Image Prior (CNN sin entrenar como prior) a la deconvolución de imágenes histológicas. Nota: 9,6/10. Código: {link}"
+        }
+      ],
+      "degree": "master"
+    }
+  ]
+}

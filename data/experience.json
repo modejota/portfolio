@@ -1,0 +1,278 @@
+{
+  "company": {
+    "id": "aircury",
+    "name": "Aircury",
+    "legalName": "Aircury SL",
+    "logo": "/aircury-logo.svg",
+    "location": { "en": "Remote, Spain", "es": "Remoto, España" },
+    "start": "2023-09",
+    "end": "2026-11",
+    "summary": {
+      "en": "Full-stack development of edtech SaaS products for UK clients: SEND management, AI exam grading, data migration and integration. I work directly with clients and lead the technical delivery of LLM features, with a focus on data, reliability, security and privacy. TypeScript and Node.js since 2025; PHP and Symfony before that.",
+      "es": "Desarrollo full stack de productos SaaS edtech para clientes del Reino Unido: gestión SEND, corrección de exámenes con IA, migraciones e integración de datos. Trato directo con el cliente y dirección técnica de las funcionalidades con LLMs, con foco en datos, fiabilidad, seguridad y privacidad. TypeScript y Node.js desde 2025; antes, PHP y Symfony."
+    },
+    "roles": [
+      {
+        "title": { "en": "Full-Stack Developer (TypeScript / Node.js)", "es": "Desarrollador Full Stack (TypeScript / Node.js)" },
+        "period": { "en": "2025 — Present", "es": "2025 — Actualidad" }
+      },
+      {
+        "title": { "en": "Full-Stack Developer (PHP / Symfony)", "es": "Desarrollador Full Stack (PHP / Symfony)" },
+        "period": { "en": "Sept 2023 — 2025", "es": "Sept. 2023 — 2025" }
+      }
+    ],
+    "cv": {
+      "title": { "en": "Full-Stack Developer", "es": "Desarrollador Full Stack" },
+      "intro": {
+        "en": "Edtech SaaS for UK clients, working directly with clients and leading the technical delivery of LLM features.",
+        "es": "SaaS edtech para clientes del Reino Unido, con trato directo con el cliente y dirección técnica de funcionalidades con LLMs."
+      }
+    }
+  },
+  "projects": [
+    {
+      "id": "graduated-provision",
+      "name": { "en": "Graduated Provision", "es": "Graduated Provision" },
+      "domain": { "en": "Edtech · SEND management for UK schools", "es": "Edtech · Gestión SEND para colegios del Reino Unido" },
+      "start": "2026-04",
+      "end": "2026-11",
+      "role": { "en": "Main developer", "es": "Desarrollador principal" },
+      "description": {
+        "en": "SaaS platform for UK schools to manage support, reporting and analysis for students with special educational needs (SEND), handling especially sensitive data.",
+        "es": "Plataforma SaaS para colegios del Reino Unido que gestiona el apoyo, los informes y el análisis de alumnos con necesidades educativas especiales (SEND), con datos especialmente sensibles."
+      },
+      "tech": ["typescript", "nodejs", "hono", "react", "tanstack", "reactQuery", "vite", "astro", "drizzle", "postgresql", "awsBedrock", "sentry"],
+      "cv": {
+        "name": { "en": "Graduated Provision", "es": "Graduated Provision" },
+        "subtitle": { "en": "SEND management platform for UK schools", "es": "Plataforma de gestión SEND para colegios del Reino Unido" }
+      },
+      "bullets": [
+        {
+          "id": "gp-lead",
+          "tags": ["leadership", "architecture", "testing"],
+          "en": "Led the technical design and development of the platform, with extensive automated test coverage.",
+          "es": "Lideré el diseño técnico y el desarrollo de la plataforma, con una amplia cobertura de pruebas automatizadas.",
+          "cv": {
+            "en": "Led the technical design and development of a production SaaS for UK pupils with special educational needs (SEND), built with TypeScript, Node.js (Hono), React (TanStack Router/Start, React Query, Vite), Drizzle and PostgreSQL.",
+            "es": "Lideré el diseño técnico y el desarrollo de un SaaS en producción para alumnos con necesidades educativas especiales (SEND), construido de principio a fin con TypeScript, Node.js (Hono), React (TanStack Router/Start, React Query, Vite), Drizzle y PostgreSQL."
+          }
+        },
+        {
+          "id": "gp-llm",
+          "tags": ["llm", "ai", "privacy", "security", "aws"],
+          "en": "Integrated LLMs through AWS Bedrock to suggest data and recommended SEND support actions and to generate reporting and analysis, protecting the data with RBAC, audit logging and measures to preserve student anonymity and privacy.",
+          "es": "Integré LLMs mediante AWS Bedrock para sugerir datos y acciones de apoyo SEND y generar informes y análisis, protegiendo los datos con RBAC, registro de auditoría y medidas para conservar el anonimato y la privacidad de los estudiantes.",
+          "cv": {
+            "en": "Integrated LLMs via AWS Bedrock to suggest data and recommended SEND support actions and to generate reports and analysis, protecting the data with RBAC, audit logging and student anonymity and privacy safeguards.",
+            "es": "Integré LLMs vía AWS Bedrock para sugerir datos y acciones de apoyo SEND y generar informes y análisis, protegiendo los datos con RBAC, registro de auditoría y medidas de anonimato y privacidad del alumnado."
+          }
+        }
+      ]
+    },
+    {
+      "id": "cms-migration",
+      "name": { "en": "CMS Migration", "es": "Migración de CMS" },
+      "domain": { "en": "Edtech · Umbraco to Drupal", "es": "Edtech · De Umbraco a Drupal" },
+      "start": "2025-11",
+      "end": "2026-03",
+      "role": { "en": "Full-Stack Developer", "es": "Desarrollador Full Stack" },
+      "description": {
+        "en": "Migration and consolidation of an edtech client's websites from Umbraco to Drupal, using Aircury Connector.",
+        "es": "Migración y unificación de varias webs de un cliente del sector educativo de Umbraco a Drupal, usando Aircury Connector."
+      },
+      "tech": ["python", "pandas", "scikitLearn", "php", "symfony", "etl", "postgresql", "mysql", "umbraco", "drupal"],
+      "cv": {
+        "name": { "en": "CMS Migration", "es": "Migración de CMS" },
+        "subtitle": { "en": "Umbraco to Drupal with Aircury Connector", "es": "De Umbraco a Drupal con Aircury Connector" }
+      },
+      "bullets": [
+        {
+          "id": "cms-system",
+          "tags": ["migration", "architecture", "cms"],
+          "en": "Designed an end-to-end system to migrate and consolidate several websites from Umbraco to Drupal.",
+          "es": "Diseñé un sistema integral para migrar y unificar varias webs de Umbraco a Drupal.",
+          "cv": {
+            "en": "Designed an end-to-end system to migrate and consolidate an edtech client's websites from Umbraco to Drupal.",
+            "es": "Diseñé un sistema integral para migrar y unificar varias webs de un cliente del sector educativo de Umbraco a Drupal."
+          }
+        },
+        {
+          "id": "cms-etl",
+          "tags": ["etl", "python", "data", "migration"],
+          "en": "Reverse-engineered the source content and built ETL workflows for extraction, transformation and data cleansing in Python (pandas, scikit-learn).",
+          "es": "Apliqué ingeniería inversa al contenido original y desarrollé procesos ETL de extracción, transformación y limpieza en Python (pandas, scikit-learn).",
+          "cv": {
+            "en": "Reverse-engineered the source content and built ETL workflows in Python and Aircury Connector for data cleansing.",
+            "es": "Apliqué ingeniería inversa al contenido original y desarrollé procesos ETL en Python y Aircury Connector."
+          }
+        }
+      ]
+    },
+    {
+      "id": "aircury-connector",
+      "name": { "en": "Aircury Connector", "es": "Aircury Connector" },
+      "domain": { "en": "Data integration · ETL platform", "es": "Integración de datos · Plataforma ETL" },
+      "start": "2025-04",
+      "end": "2025-10",
+      "role": { "en": "Full-Stack Developer", "es": "Desarrollador Full Stack" },
+      "description": {
+        "en": "ETL and data-integration platform for moving and transforming data between systems.",
+        "es": "Plataforma ETL y de integración para mover y transformar datos entre sistemas."
+      },
+      "tech": ["php", "symfony", "etl", "postgresql", "mysql", "llms", "nextjs"],
+      "cv": {
+        "name": { "en": "Aircury Connector", "es": "Aircury Connector" },
+        "subtitle": { "en": "ETL and data-integration platform", "es": "Plataforma ETL y de integración de datos" }
+      },
+      "bullets": [
+        {
+          "id": "ac-config",
+          "tags": ["etl", "architecture", "php", "productivity"],
+          "en": "Cut development time for new integrations by about 50% with a configuration-driven abstraction for data sourcing.",
+          "es": "Reduje en torno a un 50% el tiempo de desarrollo de nuevas integraciones con una abstracción basada en configuración para el origen de datos.",
+          "cv": {
+            "en": "Cut new data-integration development time by about 50% via a configuration-driven data-sourcing layer (PHP, Symfony).",
+            "es": "Reduje un 50% el tiempo de desarrollo de nuevas integraciones con una capa de datos configurable (PHP, Symfony)."
+          }
+        },
+        {
+          "id": "ac-throughput",
+          "tags": ["performance", "etl", "scalability"],
+          "en": "Increased processing throughput up to 8×, with near-linear scaling, by parallelising the data pipeline.",
+          "es": "Multipliqué hasta 8× el rendimiento del procesamiento, con escalado casi lineal, paralelizando el pipeline de datos."
+        },
+        {
+          "id": "ac-ai-extraction",
+          "tags": ["ai", "llm", "nextjs", "etl"],
+          "en": "Added AI-based information extraction and new data sources, and contributed to a Next.js management interface.",
+          "es": "Añadí extracción de información con IA y nuevas fuentes de datos, y contribuí a una interfaz de gestión en Next.js.",
+          "cv": {
+            "en": "Added AI-based information extraction and new external data-source integrations; contributed to a Next.js admin UI.",
+            "es": "Añadí extracción de información con IA e integraciones con fuentes externas; contribuí a un panel de gestión en Next.js."
+          }
+        }
+      ]
+    },
+    {
+      "id": "powermark",
+      "name": { "en": "Powermark", "es": "Powermark" },
+      "domain": { "en": "Edtech · AI exam grading", "es": "Edtech · Corrección de exámenes con IA" },
+      "start": "2025-01",
+      "end": "2025-03",
+      "role": { "en": "Backend & AI Engineer", "es": "Desarrollador Backend e IA" },
+      "description": {
+        "en": "AI-powered exam grading used by more than 400 UK schools.",
+        "es": "Corrección de exámenes con IA usada por más de 400 colegios del Reino Unido."
+      },
+      "tech": ["php", "symfony", "postgresql", "openRouter", "promptEngineering"],
+      "cv": {
+        "name": { "en": "Powermark", "es": "Powermark" },
+        "subtitle": { "en": "AI exam grading used by 400+ UK schools", "es": "Corrección de exámenes con IA usada por más de 400 colegios del Reino Unido" }
+      },
+      "bullets": [
+        {
+          "id": "pm-backend",
+          "tags": ["llm", "ai", "backend", "php", "cost"],
+          "en": "Built the backend for the initial product, grading exams with LLMs via OpenRouter and refining prompts for accuracy, which reduced manual review and kept operating costs in check.",
+          "es": "Desarrollé el backend del producto inicial, corrigiendo exámenes con LLMs vía OpenRouter y refinando los prompts para mejorar la precisión, lo que redujo la revisión manual y contuvo los costes.",
+          "cv": {
+            "en": "Built the initial product's backend (PHP, Symfony), grading exams with LLMs via OpenRouter and refining prompts to improve accuracy and cut manual review and costs.",
+            "es": "Desarrollé el backend del producto inicial (PHP, Symfony), corrigiendo exámenes con LLMs vía OpenRouter y refinando los prompts para mejorar la precisión y reducir la revisión manual y los costes."
+          }
+        },
+        {
+          "id": "pm-arch",
+          "tags": ["architecture", "reliability", "async"],
+          "en": "Designed a fault-tolerant architecture with sync APIs and async batch processing with callbacks, sustaining 99.9%+ uptime.",
+          "es": "Diseñé una arquitectura tolerante a fallos con APIs síncronas y procesamiento asíncrono por lotes con callbacks, con una disponibilidad superior al 99,9%.",
+          "cv": {
+            "en": "Designed a fault-tolerant architecture (synchronous APIs plus asynchronous batch processing via callbacks) that sustained 99.9%+ uptime.",
+            "es": "Diseñé una arquitectura tolerante a fallos (APIs síncronas y procesamiento asíncrono por lotes con callbacks) con una disponibilidad superior al 99,9%."
+          }
+        }
+      ]
+    },
+    {
+      "id": "crypto-mvp",
+      "name": { "en": "Confidential project", "es": "Proyecto confidencial" },
+      "domain": { "en": "Cryptocurrency · MVP", "es": "Criptomonedas · MVP" },
+      "start": "2024-09",
+      "end": "2025-01",
+      "role": { "en": "Full-Stack Developer", "es": "Desarrollador Full Stack" },
+      "description": {
+        "en": "Cryptocurrency platform MVP for a client under NDA.",
+        "es": "MVP de una plataforma de criptomonedas para un cliente bajo confidencialidad."
+      },
+      "tech": ["php", "symfony", "python", "fastapi", "postgresql", "nextjs", "reactQuery"],
+      "cv": {
+        "name": { "en": "Confidential project", "es": "Proyecto confidencial" },
+        "subtitle": { "en": "Cryptocurrency platform MVP", "es": "MVP de plataforma de criptomonedas" }
+      },
+      "bullets": [
+        {
+          "id": "crypto-backend",
+          "tags": ["python", "fastapi", "backend", "crypto"],
+          "en": "Built the backend with Symfony and Python (FastAPI) microservices, covering wallet management, blockchain network integration and cryptographic operations.",
+          "es": "Desarrollé el backend con Symfony y microservicios en Python (FastAPI), con gestión de monederos, integración con redes blockchain y operaciones criptográficas.",
+          "cv": {
+            "en": "Built the backend with Symfony and Python microservices (wallets, blockchain networks, cryptography) and the Next.js web client.",
+            "es": "Backend con Symfony y microservicios en Python (monederos, redes blockchain, criptografía) y cliente web en Next.js."
+          }
+        },
+        {
+          "id": "crypto-frontend",
+          "tags": ["nextjs", "frontend"],
+          "surfaces": ["site"],
+          "en": "Delivered the Next.js and React Query web client, turning the wallet, blockchain and cryptography services into a usable interface for end users.",
+          "es": "Entregué el cliente web en Next.js y React Query, convirtiendo los servicios de monederos, blockchain y criptografía en una interfaz utilizable para los usuarios finales."
+        }
+      ]
+    },
+    {
+      "id": "cec",
+      "name": { "en": "The Careers & Enterprise Company", "es": "The Careers & Enterprise Company" },
+      "domain": { "en": "Edtech · Schools across the UK", "es": "Edtech · Colegios de todo el Reino Unido" },
+      "start": "2023-09",
+      "end": "2024-08",
+      "role": { "en": "Full-Stack Developer", "es": "Desarrollador Full Stack" },
+      "description": {
+        "en": "Software suite used by hundreds of users and schools across the UK to manage a national network of enterprise advisers.",
+        "es": "Suite de software usada por centenares de usuarios y colegios del Reino Unido para gestionar una red nacional de asesores de empresa."
+      },
+      "tech": ["php", "symfony", "postgresql", "javascript", "webpack", "reactQuery", "sentry"],
+      "cv": {
+        "name": { "en": "The Careers & Enterprise Company (CEC) Software Suite", "es": "The Careers & Enterprise Company (CEC) Software Suite" },
+        "subtitle": null
+      },
+      "bullets": [
+        {
+          "id": "cec-features",
+          "tags": ["fullstack", "php", "client"],
+          "en": "Delivered full-stack features, working directly with the client to define them.",
+          "es": "Desarrollé funcionalidades full stack, definiéndolas directamente con el cliente.",
+          "cv": {
+            "en": "Delivered full-stack features (PHP, Symfony, JavaScript, React Query, Webpack, Sentry) for an edtech platform used by hundreds of users and schools across the UK, working directly with the client to define features and improve performance.",
+            "es": "Desarrollé funcionalidades full stack (PHP, Symfony, JavaScript, React Query, Webpack, Sentry) para una plataforma edtech usada por centenares de usuarios y colegios del Reino Unido, definiéndolas con el cliente y mejorando el rendimiento."
+          }
+        },
+        {
+          "id": "cec-email-analytics",
+          "tags": ["email", "analytics", "frontend"],
+          "en": "Built email automation and personalisation, and an analytics module with interactive visualisations.",
+          "es": "Implementé automatización y personalización de emails, y un módulo de analítica con visualizaciones interactivas.",
+          "cv": {
+            "en": "Built email automation and personalisation, an analytics module with interactive charts, and complex data migrations.",
+            "es": "Implementé emails automatizados y personalizados, analítica con gráficos interactivos y migraciones de datos complejas."
+          }
+        },
+        {
+          "id": "cec-migrations",
+          "tags": ["migration", "data"],
+          "surfaces": ["site"],
+          "en": "Delivered complex data migrations.",
+          "es": "Realicé migraciones de datos complejas."
+        }
+      ]
+    }
+  ]
+}

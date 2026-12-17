@@ -1,0 +1,138 @@
+{
+  "intro": {
+    "en": "Master's and bachelor's degrees in Computer Engineering from the University of Granada, with the best academic record of my master's class.",
+    "es": "Máster y grado en Ingeniería Informática por la Universidad de Granada, con el mejor expediente de mi promoción del máster."
+  },
+  "degrees": [
+    {
+      "id": "master",
+      "level": { "en": "Master's degree", "es": "Máster" },
+      "title": { "en": "Master's Degree in Computer Engineering", "es": "Máster en Ingeniería Informática" },
+      "school": { "en": "University of Granada", "es": "Universidad de Granada" },
+      "specialty": null,
+      "start": 2022,
+      "end": 2024,
+      "facts": [
+        {
+          "label": { "en": "Master's thesis", "es": "Trabajo fin de máster" },
+          "value": {
+            "en": "Blind colour deconvolution of histological images with deep learning (Deep Image Prior)",
+            "es": "Deconvolución ciega de color en imágenes histológicas con deep learning (Deep Image Prior)"
+          },
+          "url": "https://github.com/modejota/BCD-Net-Deep-Image-Prior"
+        },
+        { "label": { "en": "Grade", "es": "Nota media" }, "value": { "en": "9.16/10", "es": "9,16/10" }, "compact": true }
+      ],
+      "honours": {
+        "count": 2,
+        "subjects": {
+          "en": ["Virtual Environments", "Cloud Computing: Fundamentals and Infrastructure"],
+          "es": ["Entornos Virtuales", "Cloud Computing: Fundamentos e Infraestructuras"]
+        },
+        "note": { "en": "Plus 3 more courses graded 10/10", "es": "Y otras 3 asignaturas con un 10" }
+      },
+      "cvBullets": [
+        {
+          "id": "master-award",
+          "en": "Best Academic Record Award (class of 2023--2024), average grade 92/100.",
+          "es": "Premio al Mejor Expediente Académico (promoción 2023--2024), nota media 92/100."
+        }
+      ]
+    },
+    {
+      "id": "bachelor",
+      "level": { "en": "Bachelor's degree", "es": "Grado" },
+      "title": { "en": "Bachelor's Degree in Computer Engineering", "es": "Grado en Ingeniería Informática" },
+      "school": { "en": "University of Granada", "es": "Universidad de Granada" },
+      "specialty": { "en": "Information Technology", "es": "Tecnologías de la Información" },
+      "start": 2018,
+      "end": 2022,
+      "facts": [
+        {
+          "label": { "en": "Bachelor's thesis", "es": "Trabajo fin de grado" },
+          "value": {
+            "en": "Swimmer segmentation in swimming pools using image and video capture systems",
+            "es": "Segmentación de nadadores en piscinas con sistemas de captación de imágenes y vídeo"
+          },
+          "url": "https://github.com/modejota/swimit"
+        },
+        { "label": { "en": "Grade", "es": "Nota media" }, "value": { "en": "8.61/10", "es": "8,61/10" }, "compact": true }
+      ],
+      "honours": {
+        "count": 14,
+        "subjects": {
+          "en": [
+            "Statistics",
+            "Computer Technology and Organisation",
+            "Computer Architecture",
+            "Computer Structures",
+            "Operating Systems",
+            "Computer Graphics",
+            "Server Engineering",
+            "High-Performance Web Servers",
+            "Data Transmission and Computer Networks",
+            "Web Application Development",
+            "Virtual Infrastructure",
+            "Multimedia Information Compression and Retrieval",
+            "Multiservice Networks",
+            "Digital Image Processing"
+          ],
+          "es": [
+            "Estadística",
+            "Tecnología y Organización de Computadores",
+            "Arquitectura de Computadores",
+            "Estructuras de Computadores",
+            "Sistemas Operativos",
+            "Informática Gráfica",
+            "Ingeniería de Servidores",
+            "Servidores Web de Altas Prestaciones",
+            "Transmisión de Datos y Redes de Computadores",
+            "Desarrollo de Aplicaciones para Internet",
+            "Infraestructura Virtual",
+            "Compresión y Recuperación de Información Multimedia",
+            "Redes Multiservicio",
+            "Tratamiento de Imágenes Digitales"
+          ]
+        }
+      },
+      "cvBullets": [
+        {
+          "id": "bachelor-grade",
+          "en": "Average grade 86/100, with Highest Distinction (top grade) in 14 courses.",
+          "es": "Nota media 86/100, con Matrícula de Honor en 14 asignaturas."
+        }
+      ]
+    }
+  ],
+  "award": {
+    "title": { "en": "Best academic record of the class", "es": "Premio al Mejor Expediente Académico de la promoción" },
+    "detail": { "en": "Master's Degree in Computer Engineering · University of Granada", "es": "Máster en Ingeniería Informática · Universidad de Granada" },
+    "year": "2023–24",
+    "url": "https://lnkd.in/p/e-udZw-p"
+  },
+  "certifications": [
+    {
+      "name": { "en": "English B2 — Cambridge First Certificate", "es": "Inglés B2 — Cambridge First Certificate" },
+      "cvName": { "en": "Cambridge English: B2 First (FCE)", "es": "Cambridge English: B2 First (FCE)" },
+      "issuer": "Cambridge University",
+      "year": "2015",
+      "icon": "english"
+    }
+  ],
+  "languages": [
+    {
+      "name": { "en": "Spanish", "es": "Español" },
+      "level": { "en": "Native", "es": "Nativo" },
+      "cvLevel": { "en": "native", "es": "nativo" },
+      "cefr": 6,
+      "note": { "en": "Mother tongue", "es": "Lengua materna" }
+    },
+    {
+      "name": { "en": "English", "es": "Inglés" },
+      "level": { "en": "B2", "es": "B2" },
+      "cvLevel": { "en": "B2", "es": "B2" },
+      "cefr": 4,
+      "note": { "en": "Certified · daily use with UK clients", "es": "Certificado · uso diario con clientes del Reino Unido" }
+    }
+  ]
+}

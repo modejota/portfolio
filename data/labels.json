@@ -1,0 +1,108 @@
+{
+  "present": {
+    "en": "Present",
+    "es": "Actualidad"
+  },
+  "months": {
+    "site": {
+      "en": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sept",
+        "Oct",
+        "Nov",
+        "Dec"
+      ],
+      "es": [
+        "Ene.",
+        "Feb.",
+        "Mar.",
+        "Abr.",
+        "May.",
+        "Jun.",
+        "Jul.",
+        "Ago.",
+        "Sept.",
+        "Oct.",
+        "Nov.",
+        "Dic."
+      ]
+    },
+    "cv": {
+      "en": [
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December"
+      ],
+      "es": [
+        "Enero",
+        "Febrero",
+        "Marzo",
+        "Abril",
+        "Mayo",
+        "Junio",
+        "Julio",
+        "Agosto",
+        "Septiembre",
+        "Octubre",
+        "Noviembre",
+        "Diciembre"
+      ]
+    }
+  },
+  "cv": {
+    "sections": {
+      "summary": {
+        "en": "Summary",
+        "es": "Resumen profesional"
+      },
+      "experience": {
+        "en": "Experience",
+        "es": "Experiencia profesional"
+      },
+      "projects": {
+        "en": "Projects",
+        "es": "Proyectos"
+      },
+      "skills": {
+        "en": "Technical Skills",
+        "es": "Competencias técnicas"
+      },
+      "education": {
+        "en": "Education",
+        "es": "Educación"
+      },
+      "certifications": {
+        "en": "Certifications and Languages",
+        "es": "Certificaciones e idiomas"
+      }
+    },
+    "projectsAt": {
+      "en": "Projects at Aircury:",
+      "es": "Proyectos en Aircury:"
+    },
+    "certification": {
+      "en": "Certification:",
+      "es": "Certificación:"
+    },
+    "languages": {
+      "en": "Languages:",
+      "es": "Idiomas:"
+    }
+  }
+}

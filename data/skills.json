@@ -1,0 +1,31 @@
+{
+  "groups": [
+    { "id": "languages", "name": { "en": "Languages", "es": "Lenguajes" }, "items": ["typescript", "javascript", "php", "python", "sql", "java"] },
+    { "id": "backend", "name": { "en": "Backend", "es": "Backend" }, "items": ["nodejs", "hono", "nestjs", "symfony", "fastapi", "django", "restApis", "betterAuth"] },
+    { "id": "frontend", "name": { "en": "Frontend", "es": "Frontend" }, "items": ["react", "nextjs", "tanstack", "reactQuery", "zustand", "vite", "electron", "astro", "tailwind", "webpack", "html", "css"] },
+    { "id": "data", "name": { "en": "Data", "es": "Datos" }, "items": ["postgresql", "drizzle", "doctrine", "mysql", "etl", "pandas", "scikitLearn"] },
+    { "id": "ai", "name": { "en": "AI engineering", "es": "Ingeniería de IA" }, "items": ["llms", "promptEngineering", "anthropicSdk", "awsBedrock", "openRouter"] },
+    { "id": "quality", "name": { "en": "Quality & DevOps", "es": "Calidad y DevOps" }, "items": ["testing", "vitest", "playwright", "sentry", "docker", "githubActions", "aws", "rbac"] },
+    { "id": "practices", "name": { "en": "Practices", "es": "Prácticas" }, "items": ["systemDesign", "cleanArchitecture", "codeReview", "specDrivenDevelopment", "agile"] }
+  ],
+  "cvGroups": [
+    { "id": "languages", "name": { "en": "Languages", "es": "Lenguajes" }, "items": ["TypeScript", "JavaScript", "PHP", "Python", "SQL", "Java"] },
+    { "id": "backend", "name": { "en": "Backend", "es": "Backend" }, "items": ["Node.js", "Hono", "NestJS", "Symfony", "FastAPI", "Django", { "en": "REST APIs", "es": "APIs REST" }, "Better Auth"] },
+    { "id": "frontend", "name": { "en": "Frontend", "es": "Frontend" }, "items": ["React", "Next.js", "TanStack Router/Start", "React Query", "Zustand", "Vite", "Astro", "Tailwind CSS", "Webpack"] },
+    { "id": "data", "name": { "en": "Data", "es": "Datos" }, "items": ["PostgreSQL", "MySQL", "Drizzle ORM", "Doctrine", "ETL", "pandas", "scikit-learn"] },
+    {
+      "id": "ai",
+      "name": { "en": "AI in production", "es": "IA en producción" },
+      "items": [
+        { "en": "LLMs via AWS Bedrock and OpenRouter", "es": "LLMs vía AWS Bedrock y OpenRouter" },
+        "prompt engineering",
+        { "en": "AI-based information extraction", "es": "extracción de información con IA" }
+      ]
+    },
+    {
+      "id": "quality",
+      "name": { "en": "Quality and DevOps", "es": "Calidad y DevOps" },
+      "items": ["Vitest", "Playwright", { "en": "automated testing", "es": "testing automatizado" }, "Sentry", "Docker", "GitHub Actions (CI/CD)", "RBAC", "Scrum"]
+    }
+  ]
+}

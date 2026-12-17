@@ -1,27 +1,21 @@
 \documentclass[10pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-% Fuentes Type 1 escalables (Latin Modern, o Times como alternativa) en lugar de fuentes bitmap
 \IfFileExists{lmodern.sty}{\usepackage{lmodern}}{\usepackage{mathptmx}}
 \usepackage[spanish]{babel}
 \usepackage{enumitem}
 \usepackage[left=1.06cm,top=0.8cm,right=1.06cm,bottom=0.6cm]{geometry}
 \usepackage{hyperref}
 \hypersetup{colorlinks=true,urlcolor=black,pdftitle={José Alberto Gómez García - CV Desarrollador Full Stack},pdfauthor={José Alberto Gómez García}}
-% Mapea los glifos a Unicode para que los ATS extraigan bien tildes y ligaduras
 \input{glyphtounicode}
 \pdfgentounicode=1
-% Emite espacios reales para que los parsers no peguen palabras (p. ej. "España" + "Septiembre")
 \pdfinterwordspaceon
 \setlength{\parindent}{0pt}
-% Sin guionado: las palabras partidas (p. ej. "integra-ción") pueden romper la búsqueda de palabras clave
 \hyphenpenalty=10000
 \exhyphenpenalty=10000
 \emergencystretch=3em
 \setlist[itemize]{noitemsep,topsep=1pt,leftmargin=15pt}
-% \addvspace en lugar de \vspace: mismo espacio sobre cada título venga tras una lista o tras un párrafo
 \newcommand{\cvsection}[1]{\par\addvspace{5pt}{\large\textbf{#1}}\\[-6pt]\rule{\linewidth}{0.4pt}\vspace{1pt}}
-% Proyectos sangrados bajo su puesto para que no se lean como empleos independientes
 \newenvironment{cvprojects}{\begin{list}{}{\leftmargin=12pt\topsep=1pt\itemsep=0pt\parsep=0pt}\item[]}{\end{list}}
 
 \begin{document}
@@ -29,36 +23,33 @@
 \begin{center}
     \textbf{\LARGE José Alberto Gómez García}\\[2pt]
     \textbf{Ingeniero de Software y Desarrollador Full Stack} \textbullet{} TypeScript/Node.js \textbullet{} IA/LLMs en producción\\[2pt]
-    Jódar (España) \textbullet{} Remoto (España y Europa) \textbullet{} \href{mailto:dev@modejota.com}{dev@modejota.com} \textbullet{} \href{tel:+34620795164}{+34 620 795 164}\\
+    Jódar (España) \textbullet{} \href{https://modejota.com/}{modejota.com} \textbullet{} \href{mailto:dev@modejota.com}{dev@modejota.com} \textbullet{} \href{tel:+34620795164}{+34 620 795 164}\\
     LinkedIn: \href{https://linkedin.com/in/modejota}{linkedin.com/in/modejota} \textbullet{} GitHub: \href{https://github.com/modejota}{github.com/modejota}
 \end{center}
 
-% -------- RESUMEN --------
 \cvsection{Resumen profesional}
 
 Ingeniero de software y desarrollador full stack con 3 años de experiencia en remoto construyendo SaaS edtech para colegios e instituciones educativas del Reino Unido, con datos de alumnos especialmente sensibles (SEND). Orientado al backend, con el mismo cuidado por la UI y la UX. He llevado LLMs a producción en tres productos y trabajo directamente con clientes.
 
-% -------- EXPERIENCIA --------
 \cvsection{Experiencia profesional}
 
-\textbf{Desarrollador Full Stack} \textbar{} \textbf{Aircury SL} \textbar{} Remoto, España \hfill Septiembre 2023 -- Actualidad
+\textbf{Desarrollador Full Stack} \textbar{} \textbf{Aircury SL} \textbar{} Remoto, España \hfill Septiembre 2023 -- Noviembre 2026
 
 SaaS edtech para clientes del Reino Unido, con trato directo con el cliente y dirección técnica de funcionalidades con LLMs.
 
 \vspace{1pt}
 \textit{Proyectos en Aircury:}
 \begin{cvprojects}
-\textbf{Graduated Provision} -- Plataforma de gestión SEND para colegios del Reino Unido \hfill Abril 2026 -- Actualidad
+\textbf{Graduated Provision} -- Plataforma de gestión SEND para colegios del Reino Unido \hfill Abril 2026 -- Noviembre 2026
 \begin{itemize}
-\item Lideré el diseño técnico y el desarrollo de un SaaS para alumnos con necesidades educativas especiales (SEND).
-\item Hecha con TypeScript, Node.js (Hono), React (TanStack Router/Start, React Query, Vite), Drizzle, PostgreSQL y Sentry, con amplia batería de tests.
-\item Integré LLMs vía AWS Bedrock para sugerir datos y acciones de apoyo SEND y generar informes y análisis, protegiendo los datos con RBAC, registro de auditoría y medidas para conservar el anonimato y la privacidad de los estudiantes.
+\item Lideré el diseño técnico y el desarrollo de un SaaS en producción para alumnos con necesidades educativas especiales (SEND), construido de principio a fin con TypeScript, Node.js (Hono), React (TanStack Router/Start, React Query, Vite), Drizzle y PostgreSQL.
+\item Integré LLMs vía AWS Bedrock para sugerir datos y acciones de apoyo SEND y generar informes y análisis, protegiendo los datos con RBAC, registro de auditoría y medidas de anonimato y privacidad del alumnado.
 \end{itemize}
 
 \textbf{Migración de CMS} -- De Umbraco a Drupal con Aircury Connector \hfill Noviembre 2025 -- Marzo 2026
 \begin{itemize}
 \item Diseñé un sistema integral para migrar y unificar varias webs de un cliente del sector educativo de Umbraco a Drupal.
-\item Apliqué ingeniería inversa al contenido original y desarrollé procesos ETL en Python (pandas, scikit-learn).
+\item Apliqué ingeniería inversa al contenido original y desarrollé procesos ETL en Python y Aircury Connector.
 \end{itemize}
 
 \textbf{Aircury Connector} -- Plataforma ETL y de integración de datos \hfill Abril 2025 -- Octubre 2025
@@ -68,16 +59,15 @@ SaaS edtech para clientes del Reino Unido, con trato directo con el cliente y di
 \item Añadí extracción de información con IA e integraciones con fuentes externas; contribuí a un panel de gestión en Next.js.
 \end{itemize}
 
-\textbf{Powermark} -- Corrección de exámenes con IA usada por 400+ colegios del Reino Unido \hfill Enero 2025 -- Marzo 2025
+\textbf{Powermark} -- Corrección de exámenes con IA usada por más de 400 colegios del Reino Unido \hfill Enero 2025 -- Marzo 2025
 \begin{itemize}
-\item Desarrollé el backend del producto inicial (PHP, Symfony), corrigiendo exámenes con LLMs vía OpenRouter y refinando los prompts para mejorar la precisión, lo que redujo la revisión manual y contuvo los costes.
-\item Diseñé una arquitectura tolerante a fallos con APIs síncronas y procesamiento asíncrono por lotes mediante callbacks.
-\item Mantuve una disponibilidad superior al 99,9\% gracias a la degradación controlada y la recuperación automática.
+\item Desarrollé el backend del producto inicial (PHP, Symfony), corrigiendo exámenes con LLMs vía OpenRouter y refinando los prompts para mejorar la precisión y reducir la revisión manual y los costes.
+\item Diseñé una arquitectura tolerante a fallos (APIs síncronas y procesamiento asíncrono por lotes con callbacks) con una disponibilidad superior al 99,9\%.
 \end{itemize}
 
 \textbf{Proyecto confidencial} -- MVP de plataforma de criptomonedas \hfill Septiembre 2024 -- Enero 2025
 \begin{itemize}
-\item Backend en Python (FastAPI) con monederos, redes blockchain y criptografía; frontend en Next.js con React Query.
+\item Backend con Symfony y microservicios en Python (monederos, redes blockchain, criptografía) y cliente web en Next.js.
 \end{itemize}
 
 \textbf{The Careers \& Enterprise Company (CEC) Software Suite} \hfill Septiembre 2023 -- Agosto 2024
@@ -87,7 +77,6 @@ SaaS edtech para clientes del Reino Unido, con trato directo con el cliente y di
 \end{itemize}
 \end{cvprojects}
 
-% -------- PROYECTOS --------
 \cvsection{Proyectos}
 
 \textbf{Trabajo fin de máster: Deep Image Prior para la deconvolución de imágenes histológicas} -- Universidad de Granada
@@ -95,7 +84,6 @@ SaaS edtech para clientes del Reino Unido, con trato directo con el cliente y di
     \item Apliqué Deep Image Prior (CNN sin entrenar como prior) a la deconvolución de imágenes histológicas. Nota: 9,6/10. Código: \href{https://github.com/modejota/BCD-Net-Deep-Image-Prior}{github.com/modejota/BCD-Net-Deep-Image-Prior}
 \end{itemize}
 
-% -------- HABILIDADES --------
 \cvsection{Competencias técnicas}
 
 \textbf{Lenguajes:} TypeScript, JavaScript, PHP, Python, SQL, Java
@@ -109,7 +97,6 @@ SaaS edtech para clientes del Reino Unido, con trato directo con el cliente y di
 \textbf{IA en producción:} LLMs vía AWS Bedrock y OpenRouter, prompt engineering, extracción de información con IA
 
 \textbf{Calidad y DevOps:} Vitest, Playwright, testing automatizado, Sentry, Docker, GitHub Actions (CI/CD), RBAC, Scrum
-% -------- EDUCACIÓN --------
 \cvsection{Educación}
 
 \textbf{Máster en Ingeniería Informática} -- Universidad de Granada \hfill 2022 -- 2024
@@ -122,7 +109,6 @@ SaaS edtech para clientes del Reino Unido, con trato directo con el cliente y di
     \item Nota media 86/100, con Matrícula de Honor en 14 asignaturas.
 \end{itemize}
 
-% -------- CERTIFICACIONES --------
 \cvsection{Certificaciones e idiomas}
 
 \textbf{Certificación:} Cambridge English: B2 First (FCE) \textbullet{} \textbf{Idiomas:} Español (nativo), Inglés (B2)

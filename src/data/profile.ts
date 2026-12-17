@@ -1,8 +1,10 @@
+import profileData from '../../data/profile.json';
+
 export const profile = {
-  email: 'dev@modejota.com',
-  emailLabel: 'dev@modejota.com',
-  linkedin: { url: 'https://www.linkedin.com/in/modejota/', handle: 'in/modejota' },
-  github: { url: 'https://github.com/modejota', handle: '@modejota' },
+  email: profileData.email,
+  emailLabel: profileData.email,
+  linkedin: { url: profileData.linkedin.url, handle: profileData.linkedin.handle },
+  github: { url: profileData.github.url, handle: profileData.github.handle },
 };
 
 export const channels = [

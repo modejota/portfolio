@@ -1,0 +1,30 @@
+{
+  "name": { "first": "José Alberto", "last": "Gómez García" },
+  "email": "dev@modejota.com",
+  "phone": { "display": "+34 620 795 164", "tel": "+34620795164" },
+  "linkedin": {
+    "url": "https://www.linkedin.com/in/modejota/",
+    "handle": "in/modejota",
+    "cvUrl": "https://linkedin.com/in/modejota",
+    "cvLabel": "linkedin.com/in/modejota"
+  },
+  "github": {
+    "url": "https://github.com/modejota",
+    "handle": "@modejota",
+    "cvUrl": "https://github.com/modejota",
+    "cvLabel": "github.com/modejota"
+  },
+  "cv": {
+    "role": { "en": "Software Engineer and Full-Stack Developer", "es": "Ingeniero de Software y Desarrollador Full Stack" },
+    "highlights": [
+      { "en": "TypeScript/Node.js", "es": "TypeScript/Node.js" },
+      { "en": "AI/LLMs in production", "es": "IA/LLMs en producción" }
+    ],
+    "location": { "en": "Jódar (Spain)", "es": "Jódar (España)" },
+    "website": { "url": "https://modejota.com/", "label": "modejota.com" },
+    "summary": {
+      "en": "Software Engineer and full-stack developer with 3 years of fully remote experience building edtech SaaS for UK schools and educational institutions, handling especially sensitive student data (SEND). Backend-leaning, with equal care for UI and UX. Shipped LLM features to production in three products and works directly with clients.",
+      "es": "Ingeniero de software y desarrollador full stack con 3 años de experiencia en remoto construyendo SaaS edtech para colegios e instituciones educativas del Reino Unido, con datos de alumnos especialmente sensibles (SEND). Orientado al backend, con el mismo cuidado por la UI y la UX. He llevado LLMs a producción en tres productos y trabajo directamente con clientes."
+    }
+  }
+}

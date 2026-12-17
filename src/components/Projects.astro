@@ -1,5 +1,5 @@
 ---
-import { LuArrowUpRight, LuCookingPot, LuFolderCode, LuGitMerge, LuGitPullRequest, LuImage } from 'react-icons/lu';
+import { LuArrowUpRight, LuCookingPot, LuFolderCode, LuGitMerge, LuGitPullRequest } from 'react-icons/lu';
 import type { Lang } from '#/i18n/config';
 import { ui } from '#/i18n/ui';
 import type { Content } from '#/data/types';
@@ -33,30 +33,14 @@ const subheading ='inline-flex items-center gap-2.5 font-semibold [&_svg]:size-4
       <span class="font-mono text-[12px] text-muted">{t.projects.personalNote}</span>
     </div>
     {projects.length > 0 ? (
-    <div class="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-3.5 border-t border-line py-4">
+    <div>
       {
         projects.map((p) => (
-          <article class="flex flex-col gap-1 rounded-card border border-line bg-surface p-3 transition-[transform,border-color] duration-250 ease-in-out hover:-translate-y-0.75 hover:border-accent motion-reduce:transition-none">
-            <div class="relative flex aspect-16/10 items-center justify-center overflow-hidden rounded-tile border border-line bg-surface-2 text-muted">
-              {p.image ? (
-                <img class="absolute inset-0 size-full object-cover" src={p.image} alt="" loading="lazy" width="640" height="400" />
-              ) : (
-                <span class="flex flex-col items-center gap-2 font-mono text-[11px] [&_svg]:size-5.5">
-                  <LuImage aria-hidden="true" />
-                  {t.screenshotPlaceholder}
-                </span>
-              )}
-              <span class="absolute top-3 left-3 rounded-full border border-line bg-surface px-3 py-1.5 text-[13px] font-semibold text-fg">{p.kind}</span>
-            </div>
-            <div class="flex grow flex-col gap-3 px-3 pt-4 pb-3">
-              <div class="flex items-baseline justify-between gap-3">
-                <h3 class="text-[21px] font-bold tracking-[-0.02em]">{p.name}</h3>
-                <span class="font-mono text-[12px] whitespace-nowrap text-muted">{p.metric}</span>
-              </div>
-              <p class="grow text-[15px] leading-[1.55] text-muted">{p.description}</p>
-              <TechBadgeList techs={p.tech} lang={lang} />
+          <article class="flex flex-col gap-3 border-t border-line py-5">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-5 gap-y-2">
+              <h3 class="text-[21px] font-bold tracking-[-0.02em]">{p.name}</h3>
               {(p.liveUrl || p.codeUrl) && (
-                <div class="flex gap-5 border-t border-line pt-3 font-mono text-[13px]">
+                <div class="flex gap-5 font-mono text-[13px]">
                   {p.liveUrl && (
                     <a class={linkClass} href={p.liveUrl} target="_blank" rel="noopener">
                       {t.projects.live}
@@ -72,6 +56,8 @@ const subheading ='inline-flex items-center gap-2.5 font-semibold [&_svg]:size-4
                 </div>
               )}
             </div>
+            <p class="max-w-3xl text-[15px] leading-[1.55] text-muted">{p.description}</p>
+            <TechBadgeList techs={p.tech} lang={lang} />
           </article>
         ))
       }
