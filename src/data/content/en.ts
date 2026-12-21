@@ -39,6 +39,13 @@ export const en: Content = {
       codeUrl: 'https://github.com/modejota/portfolio',
     },
     {
+      name: 'YT Downloader TUI',
+      description:
+        "A keyboard-driven terminal app to download audio from YouTube videos and playlists, with format and bitrate options, trimming, embedded metadata and a download queue. Yes, there are a thousand of these already, but AI now lets you tailor software to your own needs, so I built my own for me and my dad, who is finally digitising his old music albums. Tech support for the family, now with a TUI.",
+      tech: ['typescript', 'bun', 'react', 'githubActions'],
+      codeUrl: 'https://github.com/modejota/yt-downloader-tui',
+    },
+    {
       name: 'Gravitum',
       description:
         "An interactive book on Newton's gravitation and the three-body problem, built as a full-stack technical test. An AI tutor operates the app through typed tools, while code, not the model, grades the quizzes. Scope guard, signed conversations and token budgets keep it safe, and the physics runs in the browser.",
