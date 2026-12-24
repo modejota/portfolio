@@ -39,6 +39,13 @@ export const en: Content = {
       codeUrl: 'https://github.com/modejota/portfolio',
     },
     {
+      name: 'Velox',
+      description:
+        "A native Rust and GPUI desktop app (and CLI) for local AI image and video upscaling, restoration and RIFE frame interpolation, running ONNX models on the GPU through a zero-disk FFmpeg hardware pipeline with live before/after comparison. Built to rescue my dad's old photos and videos - some straight off VHS tapes - without uploading family memories to the cloud or paying per pixel. Family tech support, now GPU-accelerated.",
+      tech: ['rust', 'gpui', 'onnx', 'cuda', 'directml', 'ffmpeg', 'githubActions'],
+      codeUrl: 'https://github.com/modejota/velox',
+    },
+    {
       name: 'YT Downloader TUI',
       description:
         "A keyboard-driven terminal app to download audio from YouTube videos and playlists, with format and bitrate options, trimming, embedded metadata and a download queue. Yes, there are a thousand of these already, but AI now lets you tailor software to your own needs, so I built my own for me and my dad, who is finally digitising his old music albums. Tech support for the family, now with a TUI.",

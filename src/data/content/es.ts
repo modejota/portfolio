@@ -39,6 +39,13 @@ export const es: Content = {
       codeUrl: 'https://github.com/modejota/portfolio',
     },
     {
+      name: 'Velox',
+      description:
+        'Una app de escritorio nativa en Rust y GPUI (y CLI) para reescalar, restaurar e interpolar fotogramas (RIFE) de imágenes y vídeos con IA en local, ejecutando modelos ONNX en GPU sobre un pipeline de FFmpeg sin pasos por disco y con comparativa en vivo de antes y después. Creada para rescatar las viejas fotos y vídeos de mi padre - algunos sacados directamente de cintas VHS - sin subir recuerdos familiares a la nube ni pagar por píxel. Soporte técnico familiar, ahora acelerado por GPU.',
+      tech: ['rust', 'gpui', 'onnx', 'cuda', 'directml', 'ffmpeg', 'githubActions'],
+      codeUrl: 'https://github.com/modejota/velox',
+    },
+    {
       name: 'YT Downloader TUI',
       description:
         'Una app de terminal, manejable solo con teclado, para descargar audio de vídeos y listas de YouTube, con opciones de formato y bitrate, recorte, metadatos incrustados y cola de descargas. Sí, ya existen mil como esta, pero la IA permite adaptar el software a tu medida, así que me hice la mía para mí y para mi padre, que por fin está digitalizando sus viejos álbumes de música. Soporte técnico familiar, ahora con TUI.',
